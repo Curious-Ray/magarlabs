@@ -1,10 +1,10 @@
-# Vibes Batch Studio
+# Vibes Automation
 
-> Vibes Batch Studio is an independent Chrome side-panel extension by Deepak Thapa that batch-runs your own prompts in your own signed-in Vibes.ai project, one at a time, and downloads the results.
+> Vibes Automation is an independent Chrome side-panel extension by Deepak Thapa that batch-runs your own prompts in your own signed-in Vibes.ai project, one at a time, and downloads the results.
 
 ## What it does
 
-Vibes Batch Studio takes over the repetitive loop of typing a prompt into Vibes.ai, pressing Generate, waiting, and saving the result. You open a Vibes project (vibes.ai/projects/<id>, Generate tab), paste one prompt per line into the side panel, choose a mode, and press Start. The extension runs each prompt in turn with a random pause between them, downloads each result, and keeps a local library and activity log. No API key and no scripts are required. It uses your own Vibes account and your own credits.
+Vibes Automation takes over the repetitive loop of typing a prompt into Vibes.ai, pressing Generate, waiting, and saving the result. You open a Vibes project (vibes.ai/projects/<id>, Generate tab), paste one prompt per line into the side panel, choose a mode, and press Start. The extension runs each prompt in turn with a random pause between them, downloads each result, and keeps a local library and activity log. No API key and no scripts are required. It uses your own Vibes account and your own credits.
 
 ## Key features
 
@@ -28,7 +28,7 @@ Prompts, settings, the library and the activity log stay in local extension stor
 
 ## Affiliation
 
-Vibes Batch Studio is independent. It is not affiliated with, endorsed by, or sponsored by Meta or Vibes.ai. It does not provide Vibes credits and does not bypass Vibes limits or policies.
+Vibes Automation is independent. It is not affiliated with, endorsed by, or sponsored by Meta or Vibes.ai. It does not provide Vibes credits and does not bypass Vibes limits or policies.
 
 ## Links
 

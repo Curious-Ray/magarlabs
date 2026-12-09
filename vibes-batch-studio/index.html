@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <base href="/vibes-batch-studio/" />
-  <title>Vibes Batch Studio - Batch-run your Vibes.ai prompts</title>
-  <meta name="description" content="Vibes Batch Studio is an independent Chrome side-panel extension that batch-runs your own prompts in your signed-in Vibes.ai project: Text to Video, Text to Image and Lip sync, one prompt at a time, with credit-safe resume and auto-downloads." />
+  <title>Vibes Automation - Batch-run your Vibes.ai prompts</title>
+  <meta name="description" content="Vibes Automation is an independent Chrome side-panel extension that batch-runs your own prompts in your signed-in Vibes.ai project: Text to Video, Text to Image and Lip sync, one prompt at a time, with credit-safe resume and auto-downloads." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://curiousmgr.me/vibes-batch-studio/" />
   <link rel="alternate" type="text/markdown" href="/vibes-batch-studio/index.md" />
-  <link rel="alternate" type="text/plain" href="https://curiousmgr.me/vibes-batch-studio/llms-full.txt" title="Vibes Batch Studio full LLM reference" />
+  <link rel="alternate" type="text/plain" href="https://curiousmgr.me/vibes-batch-studio/llms-full.txt" title="Vibes Automation full LLM reference" />
 
-  <meta property="og:title" content="Vibes Batch Studio - Batch-run your Vibes.ai prompts" />
+  <meta property="og:title" content="Vibes Automation - Batch-run your Vibes.ai prompts" />
   <meta property="og:description" content="Paste a prompt list into a Chrome side panel and let it run each one in your own Vibes.ai project, one at a time, then download every result." />
   <meta property="og:type" content="product" />
   <meta property="og:url" content="https://curiousmgr.me/vibes-batch-studio/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Vibes Batch Studio - Batch-run your Vibes.ai prompts" />
+  <meta name="twitter:title" content="Vibes Automation - Batch-run your Vibes.ai prompts" />
   <meta name="twitter:description" content="A Chrome side panel that batch-runs your own prompts in your own Vibes.ai project." />
   <!-- TODO: add og:image / twitter:image once real store artwork exists. -->
   <meta name="theme-color" content="#000000" />
@@ -34,13 +34,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Vibes Batch Studio",
+    "name": "Vibes Automation",
     "url": "https://curiousmgr.me/vibes-batch-studio/",
     "softwareVersion": "0.1.0",
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Google Chrome",
     "browserRequirements": "Requires Google Chrome (side panel extension)",
-    "description": "Vibes Batch Studio is an independent Chrome side-panel extension by Deepak Thapa. It batch-runs the user's own prompts in the user's own signed-in Vibes.ai project (Generate tab), one at a time, in Text to Video, Text to Image and Lip sync modes, and downloads the results. It uses the user's own Vibes account and credits and is not affiliated with Meta or Vibes.ai.",
+    "description": "Vibes Automation is an independent Chrome side-panel extension by Deepak Thapa. It batch-runs the user's own prompts in the user's own signed-in Vibes.ai project (Generate tab), one at a time, in Text to Video, Text to Image and Lip sync modes, and downloads the results. It uses the user's own Vibes account and credits and is not affiliated with Meta or Vibes.ai.",
     "author": { "@type": "Person", "name": "Deepak Thapa", "url": "https://curiousmgr.me/" },
     "publisher": { "@type": "Person", "name": "Deepak Thapa", "url": "https://curiousmgr.me/" },
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -65,13 +65,13 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Is Vibes Batch Studio free?",
+        "name": "Is Vibes Automation free?",
         "acceptedAnswer": { "@type": "Answer", "text": "Yes. The extension is free, with no subscription, no in-app purchases and no daily caps of its own. Generations still use your own Vibes credits." }
       },
       {
         "@type": "Question",
-        "name": "Is Vibes Batch Studio affiliated with Meta or Vibes.ai?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Vibes Batch Studio is an independent tool by Deepak Thapa. It is not affiliated with, endorsed by, or sponsored by Meta or Vibes.ai." }
+        "name": "Is Vibes Automation affiliated with Meta or Vibes.ai?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Vibes Automation is an independent tool by Deepak Thapa. It is not affiliated with, endorsed by, or sponsored by Meta or Vibes.ai." }
       },
       {
         "@type": "Question",
@@ -110,7 +110,7 @@
     <div class="wrap nav__row">
       <a class="brand" href="#top">
         <img class="brand__mark" src="assets/logo.png" width="32" height="32" alt="" />
-        <span>Vibes Batch Studio<small>For Vibes.ai</small></span>
+        <span>Vibes Automation<small>For Vibes.ai</small></span>
       </a>
 
       <nav class="nav__links" aria-label="Primary">
@@ -139,7 +139,7 @@
         <h1 class="display reveal" style="--d: 80ms;">Paste the list. <span class="grad">Walk away.</span></h1>
 
         <p class="hero__sub reveal" style="--d: 160ms;">
-          Vibes Batch Studio runs your prompts one at a time in your own signed-in Vibes.ai project,
+          Vibes Automation runs your prompts one at a time in your own signed-in Vibes.ai project,
           paces itself between them, and downloads every result. No API key, no scripts.
         </p>
 
@@ -164,7 +164,7 @@
     <!-- ================= LEAD MOCK (CSS illustration - no screenshots yet) ================= -->
     <section class="mock" aria-label="Illustration of the extension">
       <div class="wrap">
-        <div class="stage reveal" role="img" aria-label="Illustration: a Vibes.ai project on the left and the Vibes Batch Studio side panel on the right, showing a queue of prompts with done, generating and waiting states.">
+        <div class="stage reveal" role="img" aria-label="Illustration: a Vibes.ai project on the left and the Vibes Automation side panel on the right, showing a queue of prompts with done, generating and waiting states.">
           <div class="stage__page" aria-hidden="true">
             <div class="stage__url"><i></i>vibes.ai/projects/&hellip;</div>
             <div class="stage__tabs"><span class="on">Generate</span></div>
@@ -173,7 +173,7 @@
           </div>
 
           <div class="panel" aria-hidden="true">
-            <div class="panel__head"><img src="assets/logo.png" width="22" height="22" alt="" />Vibes Batch Studio<em>Text &rarr; Video</em></div>
+            <div class="panel__head"><img src="assets/logo.png" width="22" height="22" alt="" />Vibes Automation<em>Text &rarr; Video</em></div>
             <div class="panel__tabs"><span>Create</span><span class="on">Queue</span><span>Library</span><span>Activity</span></div>
             <p class="panel__status">3 of 8 done &middot; Next prompt in 11s&hellip;</p>
             <div class="panel__bar"><i></i></div>
@@ -406,15 +406,15 @@
 
         <div class="faq reveal" style="--d: 160ms;">
           <details open>
-            <summary>Is Vibes Batch Studio affiliated with Meta or Vibes.ai?<span class="plus" aria-hidden="true">+</span></summary>
-            <p>No. Vibes Batch Studio is an independent tool by Deepak Thapa. It is not affiliated with, endorsed by, or sponsored by Meta or Vibes.ai. You are responsible for following Vibes' own terms and policies.</p>
+            <summary>Is Vibes Automation affiliated with Meta or Vibes.ai?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>No. Vibes Automation is an independent tool by Deepak Thapa. It is not affiliated with, endorsed by, or sponsored by Meta or Vibes.ai. You are responsible for following Vibes' own terms and policies.</p>
           </details>
           <details>
             <summary>Do I need an API key or any scripts?<span class="plus" aria-hidden="true">+</span></summary>
             <p>No. Open your Vibes project in Chrome, open the side panel, paste your prompts and press Start. There is no API key, script or command line.</p>
           </details>
           <details>
-            <summary>Is Vibes Batch Studio free?<span class="plus" aria-hidden="true">+</span></summary>
+            <summary>Is Vibes Automation free?<span class="plus" aria-hidden="true">+</span></summary>
             <p>Yes. The extension is free, with no subscription, no in-app purchases and no daily caps of its own. You only need a free account to sign in. Generations still use your own Vibes credits.</p>
           </details>
           <details>
@@ -446,7 +446,7 @@
       <div class="wrap">
         <img class="cta__mark reveal" src="assets/logo.png" width="64" height="64" alt="" />
         <h2 class="h2 reveal" style="--d: 40ms;">Turn a prompt list into a finished folder</h2>
-        <p class="reveal" style="--d: 80ms;">Vibes Batch Studio is coming soon to the Chrome Web Store. Until then, read the guide to see exactly how a batch runs, or get in touch.</p>
+        <p class="reveal" style="--d: 80ms;">Vibes Automation is coming soon to the Chrome Web Store. Until then, read the guide to see exactly how a batch runs, or get in touch.</p>
 
         <div class="hero__ctas reveal" style="--d: 160ms;">
           <!-- TODO: Chrome Web Store URL - replace this badge with the store link when the listing is live. -->
@@ -467,7 +467,7 @@
         <div>
           <a class="brand" href="#top">
             <img class="brand__mark" src="assets/logo.png" width="32" height="32" alt="" />
-            <span>Vibes Batch Studio<small>For Vibes.ai</small></span>
+            <span>Vibes Automation<small>For Vibes.ai</small></span>
           </a>
           <p class="foot__blurb">An independent Chrome side-panel extension for batch-running your own prompts on Vibes.ai. By <a href="https://curiousmgr.me/" target="_blank" rel="noopener">Deepak Thapa</a>.</p>
         </div>
@@ -504,7 +504,7 @@
       </div>
 
       <p class="foot__legal">
-        Copyright &copy; 2026 Deepak Thapa. Vibes Batch Studio is an independent tool and is not affiliated with,
+        Copyright &copy; 2026 Deepak Thapa. Vibes Automation is an independent tool and is not affiliated with,
         endorsed by, or sponsored by Meta or Vibes.ai. All product names and trademarks belong to their respective
         owners. You are responsible for following Vibes' terms and policies.
       </p>
