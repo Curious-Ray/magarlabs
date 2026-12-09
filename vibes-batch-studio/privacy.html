@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/vibes-batch-studio/" />
+  <title>Privacy Policy - Vibes Batch Studio</title>
+  <meta name="description" content="Privacy policy for Vibes Batch Studio, the independent Chrome side-panel extension for batch-running your own prompts on Vibes.ai. Prompts stay on your device; no analytics or tracking." />
+  <link rel="canonical" href="https://curiousmgr.me/vibes-batch-studio/privacy" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="apple-touch-icon" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav__row">
+      <a class="brand" href="./">
+        <img class="brand__mark" src="assets/logo.svg" width="32" height="32" alt="" />
+        <span>Vibes Batch Studio<small>For Vibes.ai</small></span>
+      </a>
+      <div class="nav__cta">
+        <a class="btn btn--ghost btn--sm" href="terms">Terms</a>
+        <a class="btn btn--primary btn--sm" href="./">Product page</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc" id="main">
+    <div class="wrap">
+      <span class="eyebrow">Privacy Policy</span>
+      <h1>Your data, plainly explained.</h1>
+      <p class="updated">Last updated: 2026-12-09</p>
+
+      <div class="callout">
+        <p><b>The short version.</b> Your prompts, settings, library and activity log stay in local extension storage on your device. Sign-in is handled by Google Firebase Authentication. There is no analytics, no tracking, no advertising, and no sale of data.</p>
+      </div>
+
+      <h2>What stays on your device</h2>
+      <ul>
+        <li><b>Prompts and batch settings</b> &mdash; your prompt list, mode, media choices, resolution, aspect ratio, pause range, download folder and similar preferences.</li>
+        <li><b>Run state</b> &mdash; which prompts in a batch were already started, so a resumed batch does not pay twice.</li>
+        <li><b>Library</b> &mdash; records of generated outputs and uploads, kept locally so you can search and browse them.</li>
+        <li><b>Activity log</b> &mdash; an event log of what the extension did and version details. It never records prompt text.</li>
+      </ul>
+      <p>All of this is stored in Chrome's extension storage on your device and is not sent to the developer. Removing the extension removes it.</p>
+
+      <h2>Sign-in</h2>
+      <p>You sign in to the extension with an email and password (with email verification) or with Google. Sign-in is provided by <b>Google Firebase Authentication</b>, which processes your email address and a Firebase account ID to create and verify your account and keep you signed in. Firebase's handling of that data is governed by Google's privacy terms. The extension never sees your Google password, and it never sees your Vibes.ai password.</p>
+
+      <h2>What connects to the internet</h2>
+      <ul>
+        <li><b>Vibes.ai</b> &mdash; the extension works inside the Vibes.ai project page you open, signed in to your own Vibes account. Your prompts are typed into Vibes, exactly as if you typed them yourself, and are then handled under Vibes' own terms and privacy policy.</li>
+        <li><b>Downloads</b> &mdash; generated files are downloaded through Chrome's normal download flow, directly from Vibes' own servers, into your Downloads folder (or a folder inside it that you name).</li>
+        <li><b>A small config file from vibes-batch-studio.pages.dev</b> &mdash; the extension downloads a small selector/config file so it can keep up with changes to the Vibes page. It contains data only, never code, and the request identifies only the extension version, not you, your prompts or your account.</li>
+        <li><b>Firebase Authentication</b> &mdash; for sign-in, as described above.</li>
+      </ul>
+
+      <h2>Analytics and tracking</h2>
+      <p>None. The extension contains no analytics, telemetry, advertising or tracking code.</p>
+
+      <h2>Support reports</h2>
+      <p>The <b>Report a bug</b> window can build a support report and you can copy the activity log. Nothing is sent automatically: a report only leaves your device if you copy it and send it yourself, for example by message on X or by email. Reports list versions and events, never your prompts or media.</p>
+
+      <h2>Permissions</h2>
+      <p>The extension asks Chrome only for what it needs to work: access to vibes.ai pages, the side panel, local storage, downloads, sign-in, and fetching its config file from vibes-batch-studio.pages.dev. It does not ask for access to all websites.</p>
+
+      <h2>Third parties</h2>
+      <p>Generations are performed by Vibes.ai under your own account and are governed by its terms and privacy policy. Vibes Batch Studio is an independent tool and is not affiliated with, endorsed by, or sponsored by Meta or Vibes.ai.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, the &ldquo;last updated&rdquo; date above will change with it.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about this policy? Visit the <a href="contact">contact page</a>, message <a href="https://x.com/curious_mgr" target="_blank" rel="noopener">@curious_mgr on X</a>, or email <a href="mailto:thapadeepak726@gmail.com">thapadeepak726@gmail.com</a>.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot__legal foot__legal--solo">
+        Copyright &copy; 2026 Deepak Thapa &middot; Independent tool &middot; Not affiliated with Meta or Vibes.ai &middot;
+        <a href="guide">Guide</a> &middot; <a href="terms">Terms</a> &middot; <a href="contact">Contact</a> &middot; <a href="./">Product page</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

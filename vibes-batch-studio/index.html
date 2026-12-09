@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <base href="/vibes-batch-studio/" />
+  <title>Vibes Batch Studio - Batch-run your Vibes.ai prompts</title>
+  <meta name="description" content="Vibes Batch Studio is an independent Chrome side-panel extension that batch-runs your own prompts in your signed-in Vibes.ai project: Text to Video, Text to Image and Lip sync, one prompt at a time, with credit-safe resume and auto-downloads." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://curiousmgr.me/vibes-batch-studio/" />
+  <link rel="alternate" type="text/markdown" href="/vibes-batch-studio/index.md" />
+  <link rel="alternate" type="text/plain" href="https://curiousmgr.me/vibes-batch-studio/llms-full.txt" title="Vibes Batch Studio full LLM reference" />
+
+  <meta property="og:title" content="Vibes Batch Studio - Batch-run your Vibes.ai prompts" />
+  <meta property="og:description" content="Paste a prompt list into a Chrome side panel and let it run each one in your own Vibes.ai project, one at a time, then download every result." />
+  <meta property="og:type" content="product" />
+  <meta property="og:url" content="https://curiousmgr.me/vibes-batch-studio/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Vibes Batch Studio - Batch-run your Vibes.ai prompts" />
+  <meta name="twitter:description" content="A Chrome side panel that batch-runs your own prompts in your own Vibes.ai project." />
+  <!-- TODO: add og:image / twitter:image once real store artwork exists. -->
+  <meta name="theme-color" content="#000000" />
+
+  <!-- Brand mark: every page points at assets/logo.svg (placeholder). Replace that one file to swap the icon. -->
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="apple-touch-icon" href="assets/logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Vibes Batch Studio",
+    "url": "https://curiousmgr.me/vibes-batch-studio/",
+    "softwareVersion": "0.1.0",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Google Chrome",
+    "browserRequirements": "Requires Google Chrome (side panel extension)",
+    "description": "Vibes Batch Studio is an independent Chrome side-panel extension by Deepak Thapa. It batch-runs the user's own prompts in the user's own signed-in Vibes.ai project (Generate tab), one at a time, in Text to Video, Text to Image and Lip sync modes, and downloads the results. It uses the user's own Vibes account and credits and is not affiliated with Meta or Vibes.ai.",
+    "author": { "@type": "Person", "name": "Deepak Thapa", "url": "https://curiousmgr.me/" },
+    "publisher": { "@type": "Person", "name": "Deepak Thapa", "url": "https://curiousmgr.me/" },
+    "featureList": [
+      "Text to Video, Text to Image and Lip sync modes",
+      "One prompt per line, with text-file import",
+      "Character, Style and Scene ingredients from your Vibes media",
+      "Video start and end frames, and chained videos",
+      "Random pause between prompts with a visible countdown",
+      "Run only part of the list",
+      "Credit-safe resume after a stop",
+      "Dry run (simulation) mode",
+      "Auto-downloads with prompt-based filenames and CSV report export"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Vibes Batch Studio affiliated with Meta or Vibes.ai?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Vibes Batch Studio is an independent tool by Deepak Thapa. It is not affiliated with, endorsed by, or sponsored by Meta or Vibes.ai." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an API key or any scripts?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The extension works in the Vibes.ai project you already have open in Chrome. There is no API key, script, or command-line setup." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it give me Vibes credits?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Every generation uses your own Vibes account and your own credits. The extension does not provide credits and does not bypass Vibes limits or policies." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will resuming a stopped batch charge me twice?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. A prompt counts as spent the moment Generate is clicked, so resuming skips it. A prompt that Vibes never started is retried once." }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do my prompts go?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Prompts, settings, the library and the activity log stay in local extension storage on your device. There is no analytics or tracking. Sign-in is handled by Google Firebase Authentication." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which browsers are supported?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google Chrome only. The extension is not yet on the Chrome Web Store." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="wrap nav__row">
+      <a class="brand" href="#top">
+        <img class="brand__mark" src="assets/logo.svg" width="32" height="32" alt="" />
+        <span>Vibes Batch Studio<small>For Vibes.ai</small></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#modes">Modes</a>
+        <a href="#how">How it works</a>
+        <a href="#safety">Credit safety</a>
+        <a href="#faq">FAQ</a>
+        <a href="guide">Guide</a>
+      </nav>
+
+      <div class="nav__cta">
+        <a class="btn btn--ghost btn--sm" href="contact">Contact</a>
+        <!-- TODO: Chrome Web Store URL - replace this link with the store listing once published. -->
+        <a class="btn btn--primary btn--sm" href="#install">Coming soon to Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <span class="chip reveal"><span class="tag">Chrome</span> A side panel for your Vibes.ai project</span>
+
+        <h1 class="display reveal" style="--d: 80ms;">Paste the list. <span class="grad">Walk away.</span></h1>
+
+        <p class="hero__sub reveal" style="--d: 160ms;">
+          Vibes Batch Studio runs your prompts one at a time in your own signed-in Vibes.ai project,
+          paces itself between them, and downloads every result. No API key, no scripts.
+        </p>
+
+        <div class="hero__ctas reveal" style="--d: 240ms;">
+          <!-- TODO: Chrome Web Store URL - turn this into the store link once the listing is live. -->
+          <span class="btn btn--soon" role="note"><span class="dot" aria-hidden="true"></span>Coming soon to Chrome</span>
+          <a class="btn btn--primary" href="guide">
+            Read the guide
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="hero__meta reveal" style="--d: 300ms;">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your account, your credits</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Never pays twice on resume</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No analytics or tracking</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LEAD MOCK (CSS illustration - no screenshots yet) ================= -->
+    <section class="mock" aria-label="Illustration of the extension">
+      <div class="wrap">
+        <div class="stage reveal" role="img" aria-label="Illustration: a Vibes.ai project on the left and the Vibes Batch Studio side panel on the right, showing a queue of prompts with done, generating and waiting states.">
+          <div class="stage__page" aria-hidden="true">
+            <div class="stage__url"><i></i>vibes.ai/projects/&hellip;</div>
+            <div class="stage__tabs"><span class="on">Generate</span></div>
+            <div class="stage__grid"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            <div class="stage__composer"><span>A paper boat drifting down a rainy city street&hellip;</span><b>Generate</b></div>
+          </div>
+
+          <div class="panel" aria-hidden="true">
+            <div class="panel__head"><img src="assets/logo.svg" width="22" height="22" alt="" />Vibes Batch Studio<em>Text &rarr; Video</em></div>
+            <div class="panel__tabs"><span>Create</span><span class="on">Queue</span><span>Library</span><span>Activity</span></div>
+            <p class="panel__status">3 of 8 done &middot; Next prompt in 11s&hellip;</p>
+            <div class="panel__bar"><i></i></div>
+            <ul class="q">
+              <li class="q-item q-item--done"><span class="q-n">1</span><span class="q-t">Neon koi circling a puddle at night</span><span class="q-state">Done</span></li>
+              <li class="q-item q-item--done"><span class="q-n">2</span><span class="q-t">Slow push-in on a sleeping fox</span><span class="q-state">Done</span></li>
+              <li class="q-item q-item--done"><span class="q-n">3</span><span class="q-t">Lanterns rising over a lake</span><span class="q-state">Done</span></li>
+              <li class="q-item q-item--run"><span class="q-n">4</span><span class="q-t">A paper boat drifting down a rainy street</span><span class="q-state">Running</span></li>
+              <li class="q-item q-item--wait"><span class="q-n">5</span><span class="q-t">Desert wind lifting a red scarf</span><span class="q-state">Waiting</span></li>
+            </ul>
+            <div class="panel__actions"><span>Stop</span><span class="on">Export CSV</span></div>
+          </div>
+        </div>
+        <p class="mock__note">Illustration of the side panel. Example prompts only.</p>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="section section--soft" id="features">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="eyebrow reveal">What it does</span>
+          <h2 class="h2 reveal" style="--d: 80ms;">The repetitive clicking, handled</h2>
+          <p class="lead reveal" style="--d: 160ms;">Typing a prompt, pressing Generate, waiting, saving the file, and doing it again. The side panel takes over that loop inside the Vibes project you already use.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+            <h3 class="h3">One prompt per line</h3>
+            <p>Paste a list, or append or replace it from a text file. Clear has Undo, and Jump takes you straight to any prompt number.</p>
+          </article>
+
+          <article class="card reveal" style="--d: 60ms;">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <h3 class="h3">Paced, one at a time</h3>
+            <p>Prompts run one after another with a random pause between them &mdash; 8&ndash;15&nbsp;s by default, adjustable from 0 to 120&nbsp;s &mdash; and a visible &ldquo;Next prompt in&nbsp;Ns&rdquo; countdown.</p>
+          </article>
+
+          <article class="card reveal" style="--d: 120ms;">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/></svg></div>
+            <h3 class="h3">Run part of the list</h3>
+            <p>Choose &ldquo;Run prompts N to M&rdquo; to redo a section or split a long list across sessions without editing it.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg></div>
+            <h3 class="h3">Auto-downloads</h3>
+            <p>Results save into a folder you name, with filenames based on the prompt. Export a CSV report of the run when you are done.</p>
+          </article>
+
+          <article class="card reveal" style="--d: 60ms;">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+            <h3 class="h3">A local library</h3>
+            <p>Generated outputs and uploads are kept in a Library on your device, with search and a grid or list view.</p>
+          </article>
+
+          <article class="card reveal" style="--d: 120ms;">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg></div>
+            <h3 class="h3">Dry run first</h3>
+            <p>Simulation mode fills the composer and checks Generate without generating, downloading or uploading anything &mdash; a free rehearsal of the whole batch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODES ================= -->
+    <section class="section" id="modes">
+      <div class="wrap">
+        <div class="section__head section__head--center">
+          <span class="eyebrow reveal">Modes</span>
+          <h2 class="h2 reveal" style="--d: 80ms;">Three ways to fill a batch</h2>
+          <p class="lead reveal" style="--d: 160ms;">Pick a mode on the Create tab. Media you choose comes from your own Vibes project.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card card--accent reveal">
+            <span class="tag">Mode 01</span>
+            <h3 class="h3">Text &rarr; Video</h3>
+            <p>One video per prompt. Keep the current Vibes resolution or choose 480p or 720p.</p>
+            <ul>
+              <li>Character, Style and Scene ingredients</li>
+              <li>Or start &amp; end frames</li>
+              <li>Chain videos: each starts from the last frame of the one before</li>
+            </ul>
+          </article>
+
+          <article class="card reveal" style="--d: 100ms;">
+            <span class="tag">Mode 02</span>
+            <h3 class="h3">Text &rarr; Image</h3>
+            <p>One image per prompt, with the same ingredient picker and an optional aspect-ratio request.</p>
+            <ul>
+              <li>Character, Style and Scene ingredients</li>
+              <li>Aspect: 16:9, 9:16, 1:1, 4:3, 3:4, 3:2, 2:3</li>
+              <li>Upload PNG, JPEG or WebP to your project</li>
+            </ul>
+          </article>
+
+          <article class="card reveal" style="--d: 200ms;">
+            <span class="tag">Mode 03</span>
+            <h3 class="h3">Lip sync</h3>
+            <p>Pair a start frame with a voice or music track from your Vibes media and batch the prompts against it.</p>
+            <ul>
+              <li>Start frame plus voice</li>
+              <li>Or start frame plus music</li>
+              <li>Same pacing, downloads and reports</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="mock__note reveal" style="margin-top: 22px;">Vibes has no aspect-ratio setting, so the chosen aspect is sent as a request at the start of each prompt &mdash; a request, not a guarantee.</p>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section section--soft" id="how">
+      <div class="wrap">
+        <div class="section__head section__head--center">
+          <span class="eyebrow reveal">How a batch runs</span>
+          <h2 class="h2 reveal" style="--d: 80ms;">From prompt list to downloads folder</h2>
+          <p class="lead reveal" style="--d: 160ms;">Four steps, one side panel. The extension does the clicking and waiting in between.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <div class="n" aria-hidden="true">1</div>
+            <div>
+              <h3>Open your Vibes project</h3>
+              <p>Sign in to the extension, then open a project at <code>vibes.ai/projects/&hellip;</code> on its Generate tab, signed in to your own Vibes account.</p>
+            </div>
+          </li>
+          <li class="step reveal" style="--d: 80ms;">
+            <div class="n" aria-hidden="true">2</div>
+            <div>
+              <h3>Set up the batch</h3>
+              <p>Choose a mode, paste your prompts, and add any ingredients, frames or audio. Set resolution, aspect ratio and the pause range if you want to.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <div class="n" aria-hidden="true">3</div>
+            <div>
+              <h3>Press Start</h3>
+              <p>Each prompt is typed into the composer and generated in turn, with a random pause and a countdown between prompts. Stop at any time.</p>
+            </div>
+          </li>
+          <li class="step reveal" style="--d: 80ms;">
+            <div class="n" aria-hidden="true">4</div>
+            <div>
+              <h3>Collect the results</h3>
+              <p>Results download into your folder with prompt-based names, appear in the Library, and can be exported as a CSV report.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="center-cta reveal"><a class="btn btn--ghost" href="guide">Step-by-step guide</a></div>
+      </div>
+    </section>
+
+    <!-- ================= SAFETY BAND ================= -->
+    <section class="band" id="safety">
+      <div class="wrap band__grid">
+        <div class="band__head">
+          <span class="eyebrow reveal">Credit safety</span>
+          <h2 class="h2 reveal" style="--d: 80ms;">Built not to waste your credits</h2>
+          <p class="reveal" style="--d: 160ms;">
+            Batches get interrupted &mdash; a closed or reloaded tab, or a press of Stop. The extension
+            keeps careful track of what was actually spent so picking up again is safe.
+          </p>
+        </div>
+
+        <ul class="band__list reveal" style="--d: 200ms;">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span><b>Resume never pays twice.</b> A prompt counts as spent the moment Generate is clicked, so a resumed batch skips it.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>
+            <span><b>One retry for prompts that never started.</b> If Vibes never began a generation, that prompt is tried once more.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <span><b>A clean composer every time.</b> Leftover Vibes dialogs are closed before each prompt, and media you staged is never discarded.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+            <span><b>Chains stop when a link breaks.</b> If one chained video fails, the batch stops instead of starting later videos from nothing.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PRIVACY SUMMARY ================= -->
+    <section class="section" id="privacy">
+      <div class="wrap">
+        <div class="section__head section__head--center">
+          <span class="eyebrow reveal">Privacy</span>
+          <h2 class="h2 reveal" style="--d: 80ms;">Your prompts stay on your device</h2>
+          <p class="lead reveal" style="--d: 160ms;">No analytics, no tracking. Here is everything that touches a network.</p>
+        </div>
+
+        <div class="privacy-grid">
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <h3 class="h3">Local storage</h3>
+            <p>Prompts, settings, the library and the activity log live in extension storage on your device. The activity log never records prompt text.</p>
+          </article>
+          <article class="card reveal" style="--d: 60ms;">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+            <h3 class="h3">Sign-in</h3>
+            <p>Your email and account ID are handled by Google Firebase Authentication. Sign in with email and password, or with Google.</p>
+          </article>
+          <article class="card reveal" style="--d: 120ms;">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+            <h3 class="h3">A small config file</h3>
+            <p>The extension downloads a data-only selector file (no code) from its Cloudflare config server (vibes-batch-studio.pages.dev) to keep up with Vibes page changes. Results download from Vibes' own servers.</p>
+          </article>
+        </div>
+
+        <div class="center-cta reveal"><a class="btn btn--ghost" href="privacy">Read the privacy policy</a></div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section section--soft" id="faq">
+      <div class="wrap">
+        <div class="section__head section__head--center">
+          <span class="eyebrow reveal">Before you install</span>
+          <h2 class="h2 reveal" style="--d: 80ms;">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq reveal" style="--d: 160ms;">
+          <details open>
+            <summary>Is Vibes Batch Studio affiliated with Meta or Vibes.ai?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>No. Vibes Batch Studio is an independent tool by Deepak Thapa. It is not affiliated with, endorsed by, or sponsored by Meta or Vibes.ai. You are responsible for following Vibes' own terms and policies.</p>
+          </details>
+          <details>
+            <summary>Do I need an API key or any scripts?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>No. Open your Vibes project in Chrome, open the side panel, paste your prompts and press Start. There is no API key, script or command line.</p>
+          </details>
+          <details>
+            <summary>Does it give me Vibes credits?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>No. Every generation uses your own Vibes account and your own credits. The extension does not provide credits and does not bypass Vibes limits or policies. Use a dry run first if you want to rehearse a batch for free.</p>
+          </details>
+          <details>
+            <summary>Will resuming a stopped batch charge me twice?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>No. A prompt counts as spent the moment Generate is clicked, so resuming skips it. A prompt that Vibes never started is retried once.</p>
+          </details>
+          <details>
+            <summary>Can I force an aspect ratio?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>Not strictly. Vibes has no aspect-ratio setting, so the extension adds your chosen aspect (16:9, 9:16, 1:1, 4:3, 3:4, 3:2 or 2:3) as a request at the start of each prompt. Vibes decides the final shape, so it is not guaranteed.</p>
+          </details>
+          <details>
+            <summary>Which browsers are supported?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>Google Chrome only. The extension is not on the Chrome Web Store yet &mdash; follow <a href="https://x.com/curious_mgr" target="_blank" rel="noopener">@curious_mgr on X</a> or check the <a href="contact">contact page</a> for the launch.</p>
+          </details>
+          <details>
+            <summary>What happens to my prompts and files?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>Prompts, settings, the library and the activity log stay in extension storage on your device. Generations happen in your own Vibes project, and files download through Chrome's normal download flow. See the <a href="privacy">privacy policy</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta" id="install">
+      <div class="wrap">
+        <img class="cta__mark reveal" src="assets/logo.svg" width="64" height="64" alt="" />
+        <h2 class="h2 reveal" style="--d: 40ms;">Turn a prompt list into a finished folder</h2>
+        <p class="reveal" style="--d: 80ms;">Vibes Batch Studio is coming soon to the Chrome Web Store. Until then, read the guide to see exactly how a batch runs, or get in touch.</p>
+
+        <div class="hero__ctas reveal" style="--d: 160ms;">
+          <!-- TODO: Chrome Web Store URL - replace this badge with the store link when the listing is live. -->
+          <span class="btn btn--soon" role="note"><span class="dot" aria-hidden="true"></span>Coming soon to Chrome</span>
+          <a class="btn btn--primary" href="guide">Read the guide</a>
+          <a class="btn btn--ghost" href="contact">Contact</a>
+        </div>
+
+        <p class="cta__note">Independent tool &middot; Not affiliated with Meta or Vibes.ai</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__grid">
+        <div>
+          <a class="brand" href="#top">
+            <img class="brand__mark" src="assets/logo.svg" width="32" height="32" alt="" />
+            <span>Vibes Batch Studio<small>For Vibes.ai</small></span>
+          </a>
+          <p class="foot__blurb">An independent Chrome side-panel extension for batch-running your own prompts on Vibes.ai. By <a href="https://curiousmgr.me/" target="_blank" rel="noopener">Deepak Thapa</a>.</p>
+        </div>
+
+        <div>
+          <h6>Product</h6>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#modes">Modes</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="guide">Guide</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h6>Legal</h6>
+          <ul>
+            <li><a href="privacy">Privacy policy</a></li>
+            <li><a href="terms">Terms of use</a></li>
+            <li><a href="#privacy">Data handling</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h6>More</h6>
+          <ul>
+            <li><a href="contact">Contact</a></li>
+            <li><a href="https://x.com/curious_mgr" target="_blank" rel="noopener">@curious_mgr on X</a></li>
+            <li><a href="index.md">Markdown version</a></li>
+            <li><a href="llms-full.txt">LLM reference</a></li>
+            <li><a href="https://www.deepakthapa.dev/">deepakthapa.dev</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="foot__legal">
+        Copyright &copy; 2026 Deepak Thapa. Vibes Batch Studio is an independent tool and is not affiliated with,
+        endorsed by, or sponsored by Meta or Vibes.ai. All product names and trademarks belong to their respective
+        owners. You are responsible for following Vibes' terms and policies.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var nav = document.getElementById("nav");
+    function onScroll() {
+      nav.classList.toggle("scrolled", (window.scrollY || document.documentElement.scrollTop) > 8);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      reveals.forEach(function (el) { el.classList.add("in"); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      reveals.forEach(function (el) { io.observe(el); });
+
+      /* Failsafe: never leave content stuck at opacity 0. */
+      setTimeout(function () {
+        if (!document.querySelector(".reveal.in")) {
+          reveals.forEach(function (el) { el.classList.add("in"); });
+        }
+      }, 1600);
+    }
+  })();
+  </script>
+</body>
+</html>

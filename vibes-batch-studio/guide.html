@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/vibes-batch-studio/" />
+  <title>User Guide - Vibes Batch Studio</title>
+  <meta name="description" content="How to install Vibes Batch Studio, sign in, set up a batch of prompts in your Vibes.ai project, run it safely, collect downloads, resume after a stop, and get help." />
+  <link rel="canonical" href="https://curiousmgr.me/vibes-batch-studio/guide" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="apple-touch-icon" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav__row">
+      <a class="brand" href="./">
+        <img class="brand__mark" src="assets/logo.svg" width="32" height="32" alt="" />
+        <span>Vibes Batch Studio<small>For Vibes.ai</small></span>
+      </a>
+      <div class="nav__cta">
+        <a class="btn btn--ghost btn--sm" href="contact">Contact</a>
+        <a class="btn btn--primary btn--sm" href="./">Product page</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc" id="main">
+    <div class="wrap">
+      <span class="eyebrow">User guide</span>
+      <h1>Run your first batch.</h1>
+      <p class="lead">Everything from installing the extension to collecting your downloads, in the order you will need it. Labels in <b>bold</b> match what you see in the side panel.</p>
+
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#install">Install the extension</a></li>
+          <li><a href="#sign-in">Sign in</a></li>
+          <li><a href="#open-project">Open your Vibes project</a></li>
+          <li><a href="#mode">Choose a mode</a></li>
+          <li><a href="#prompts">Add your prompts</a></li>
+          <li><a href="#media">Media, frames and voice</a></li>
+          <li><a href="#output">Resolution and aspect ratio</a></li>
+          <li><a href="#chain">Chain videos</a></li>
+          <li><a href="#range">Run only part of the list</a></li>
+          <li><a href="#dry-run">Dry run (Simulation mode)</a></li>
+          <li><a href="#run">Start, Stop and the countdown</a></li>
+          <li><a href="#tabs">Queue, Library and Activity</a></li>
+          <li><a href="#downloads">Downloads and CSV export</a></li>
+          <li><a href="#resume">Resume after a stop</a></li>
+          <li><a href="#troubleshooting">Troubleshooting and help</a></li>
+        </ol>
+      </nav>
+
+      <div class="callout">
+        <p><b>Before you start.</b> Vibes Batch Studio uses your own Vibes.ai account and your own credits. Every real (non-dry-run) prompt costs whatever Vibes charges for it. If you are new to the extension, do a <a href="guide#dry-run">dry run</a> first.</p>
+      </div>
+
+      <h2 id="install">1. Install the extension</h2>
+      <p>Vibes Batch Studio runs in <b>Google Chrome</b> only.</p>
+      <ul>
+        <li><b>From the Chrome Web Store</b> &mdash; coming soon. When the listing is live, open it and click <b>Add to Chrome</b>. <!-- TODO: Chrome Web Store URL --></li>
+        <li><b>Before the store launch</b> &mdash; if you were given the extension folder directly, open <code>chrome://extensions</code>, switch on <b>Developer mode</b> (top right), click <b>Load unpacked</b>, and choose the extension folder.</li>
+      </ul>
+      <p>Then pin it: click the puzzle-piece icon in Chrome's toolbar and pin <b>Vibes Batch Studio</b>. Clicking the icon opens the side panel.</p>
+
+      <h2 id="sign-in">2. Sign in</h2>
+      <p>The side panel asks you to sign in before you can run a batch. You have two options:</p>
+      <ul>
+        <li><b>Email and password.</b> Choose <b>Create account</b>, enter your email and a password, and the panel waits for you to verify it: open the verification email in your inbox, click the link, then come back and press <b>I verified my email</b>. Next time, just <b>Sign in</b>. If you cannot find the email, check your spam folder.</li>
+        <li><b>Google.</b> Press <b>Continue with Google</b> to sign in with your Google account instead.</li>
+      </ul>
+      <p>Sign-in is handled by Google Firebase Authentication. It is separate from your Vibes.ai login &mdash; you still need to be signed in to Vibes itself in the same Chrome profile.</p>
+
+      <h2 id="open-project">3. Open your Vibes project</h2>
+      <ol>
+        <li>Go to <a href="https://vibes.ai/" target="_blank" rel="noopener">vibes.ai</a> and sign in to your own account.</li>
+        <li>Open a project. The address should look like <code>vibes.ai/projects/&hellip;</code>.</li>
+        <li>Switch to the project's <b>Generate</b> tab.</li>
+        <li>Open the side panel. Its <b>Create</b> tab is where you set up a batch.</li>
+      </ol>
+      <p>Keep the Vibes tab in view while a run is going.</p>
+
+      <h2 id="mode">4. Choose a mode</h2>
+      <p>At the top of <b>Create</b>, pick one of the three modes:</p>
+      <ul>
+        <li><b>Text &rarr; Video</b> &mdash; one video per prompt. Choose <b>Ingredients</b> or <b>Start &amp; end frames</b> as the video source.</li>
+        <li><b>Text &rarr; Image</b> &mdash; one image per prompt, with optional ingredients.</li>
+        <li><b>Lip sync</b> &mdash; a start frame plus a voice or music track; choose <b>Voice</b> or <b>Music</b> under <b>Sync to</b>.</li>
+      </ul>
+
+      <h2 id="prompts">5. Add your prompts</h2>
+      <ul>
+        <li>Type or paste into the <b>Prompts</b> box &mdash; <b>one prompt per line</b>. The counter under the box shows how many prompts you have.</li>
+        <li>To load a text file, set the menu next to <b>Upload .txt</b> to <b>Append</b> (add to the end) or <b>Replace</b> (swap the whole list), then choose your <code>.txt</code> file.</li>
+        <li><b>Clear</b> empties the box; <b>Undo</b> brings the list back if you cleared it by mistake.</li>
+        <li>To find a prompt in a long list, type its number and press <b>Jump</b>.</li>
+      </ul>
+
+      <h2 id="media">6. Media, frames and voice (optional)</h2>
+      <p>The <b>Media inputs</b> card changes with the mode. Whatever you choose here is applied to <b>every prompt in the run</b>.</p>
+      <ul>
+        <li><b>Character</b>, <b>Style</b> and <b>Scene</b> ingredients (Text &rarr; Video with Ingredients, and Text &rarr; Image).</li>
+        <li><b>Start frame</b> and <b>End frame</b> (Text &rarr; Video with Start &amp; end frames). Choose the start frame first.</li>
+        <li><b>Start frame</b> plus <b>Voice</b> or <b>Music</b> (Lip sync).</li>
+      </ul>
+      <p>Click <b>Choose</b> next to a slot, pick a source (for example <b>This project</b> or <b>Other projects</b>), and press <b>Load choices from Vibes</b> to see what is in your Vibes media. For a voice or music track you can also type its exact Vibes name and press <b>Use name</b>.</p>
+      <p>Need an image that is not in Vibes yet? Use <b>Upload images to this project</b> (PNG, JPEG or WebP), press <b>Upload</b>, then browse <b>This project</b> to select it.</p>
+
+      <h2 id="output">7. Resolution and aspect ratio</h2>
+      <ul>
+        <li><b>Resolution</b> (Text &rarr; Video only): keep the current Vibes setting, or choose <b>480p</b> or <b>720p</b>.</li>
+        <li><b>Aspect ratio</b> (Text &rarr; Video and Text &rarr; Image): leave it on <b>Vibes default</b>, or pick 16:9, 9:16, 1:1, 4:3, 3:4, 3:2 or 2:3.</li>
+      </ul>
+      <div class="callout callout--warn">
+        <p><b>Aspect ratio is a request, not a guarantee.</b> Vibes has no aspect-ratio setting, so the extension adds a short line such as &ldquo;Create a video with aspect ratio 9:16:&rdquo; to the start of each prompt. Vibes decides the final shape.</p>
+      </div>
+
+      <h2 id="chain">8. Chain videos</h2>
+      <p>In <b>Text &rarr; Video</b> with <b>Start &amp; end frames</b>, tick <b>Chain videos</b> to make a continuous sequence: each video starts from the last frame of the one before it. The extension uploads that frame to your project for you. Your own start and end frames apply to the first video only.</p>
+      <p>If one link in the chain fails, the batch <b>stops</b> rather than starting the later videos from nothing. Dry runs do not chain.</p>
+
+      <h2 id="range">9. Run only part of the list</h2>
+      <p>With more than one prompt, a <b>Run prompts N to M</b> row appears under the prompt box. Enter the first and last prompt numbers to run just that section. Press <b>All</b> to go back to the whole list.</p>
+
+      <h2 id="dry-run">10. Dry run (Simulation mode)</h2>
+      <p>Turn on <b>Simulation mode</b> on the <b>Settings</b> tab. The Start button becomes <b>Start dry run</b>. A dry run fills the Vibes composer and checks that Generate is ready for each prompt, but it <b>does not generate, download or upload anything</b>, so it costs no credits. Use it to check a new list or a new setup, then switch Simulation mode off for the real run.</p>
+
+      <h2 id="run">11. Start, Stop and the countdown</h2>
+      <ul>
+        <li>Press <b>Start</b>. Prompts run <b>one at a time</b>.</li>
+        <li>Between prompts the extension waits a random pause &mdash; <b>8 to 15 seconds</b> by default. Change it under <b>Pause between prompts (seconds)</b> on the <b>Settings</b> tab, anywhere from 0 to 120 seconds.</li>
+        <li>During the pause the status reads <b>Next prompt in Ns&hellip;</b> so you always know what is happening.</li>
+        <li>Press <b>Stop batch</b> at any time. See <a href="guide#resume">Resume after a stop</a> to pick up again.</li>
+      </ul>
+      <p>Before each prompt, the extension closes any leftover Vibes dialogs. Media you staged is never discarded.</p>
+
+      <h2 id="tabs">12. Queue, Library and Activity</h2>
+      <ul>
+        <li><b>Queue</b> &mdash; the current run: overall progress and the state of every prompt.</li>
+        <li><b>Library</b> &mdash; generated outputs and uploads, kept locally on your device. Search it and switch between grid and list view.</li>
+        <li><b>Activity</b> &mdash; an event log of what the extension did, plus version details. It never records your prompt text. <b>Copy</b> puts it on your clipboard for a support message.</li>
+        <li><b>Settings</b> &mdash; Simulation mode, auto-download, download folder, and the pause range.</li>
+      </ul>
+
+      <h2 id="downloads">13. Downloads and CSV export</h2>
+      <ul>
+        <li>With <b>Auto-download</b> on, each result is saved through Chrome's normal download flow, straight from Vibes' own servers.</li>
+        <li>Set a <b>Download folder</b> on the Settings tab to keep a batch together in a folder inside your Downloads. Leave it empty to save to Downloads itself.</li>
+        <li>Filenames are based on the prompt, so you can tell results apart at a glance.</li>
+        <li>Press <b>Export CSV</b> to save a report of the run.</li>
+      </ul>
+      <p>Downloads are off while Simulation mode is on.</p>
+
+      <h2 id="resume">14. Resume after a stop</h2>
+      <p>If a batch stops &mdash; you pressed Stop, the tab was closed or reloaded, or something went wrong &mdash; reopen the same Vibes project and press <b>Start</b> again with the same prompts and settings. The extension skips prompts that were already paid for:</p>
+      <ul>
+        <li>A prompt counts as <b>spent the moment Generate is clicked</b>, so resuming never pays for it twice.</li>
+        <li>A prompt that Vibes <b>never started</b> is retried once.</li>
+      </ul>
+      <p>If you change the prompt list or the settings, the run is treated as a new batch.</p>
+
+      <h2 id="troubleshooting">15. Troubleshooting and help</h2>
+      <h3>The panel looks stuck or out of date</h3>
+      <p>Press <b>Reload</b> in the panel header (&ldquo;Fix a stale panel&rdquo;). It reloads the extension in a few seconds. Then reload the Vibes tab and try again.</p>
+      <h3>Nothing happens when I press Start</h3>
+      <ul>
+        <li>Check that you are on a <code>vibes.ai/projects/&hellip;</code> page, on the <b>Generate</b> tab, and signed in to Vibes.</li>
+        <li>Check that you have at least one prompt and that any required media (for example a start frame) is chosen.</li>
+        <li>Make sure your Vibes account has credits; the extension cannot add any.</li>
+      </ul>
+      <h3>Vibes changed its page</h3>
+      <p>The extension downloads a small data-only config file from its Cloudflare config server to keep up with Vibes page changes, so many fixes arrive without an update. If something still breaks, report it.</p>
+      <h3>Report a bug</h3>
+      <ol>
+        <li>Press <b>Help</b> in the panel header to open the <b>Report a bug</b> window.</li>
+        <li>Try <b>Reload the extension</b> first &mdash; most problems clear up after a reload.</li>
+        <li>If the problem stays, press <b>Copy the report</b>.</li>
+        <li>Paste it into a message on X to <a href="https://x.com/curious_mgr" target="_blank" rel="noopener">@curious_mgr</a> or an email to <a href="mailto:thapadeepak726@gmail.com">thapadeepak726@gmail.com</a>.</li>
+      </ol>
+      <p>Nothing is sent automatically &mdash; a report only leaves your device if you copy and send it yourself. The activity log in a report lists versions and events, never your prompts or media.</p>
+      <p>Vibes Batch Studio is independent and not affiliated with Meta or Vibes.ai, so it cannot help with Vibes accounts, credits, moderation or generation quality.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot__legal foot__legal--solo">
+        Copyright &copy; 2026 Deepak Thapa &middot; Independent tool &middot; Not affiliated with Meta or Vibes.ai &middot;
+        <a href="privacy">Privacy</a> &middot; <a href="terms">Terms</a> &middot; <a href="contact">Contact</a> &middot; <a href="./">Product page</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

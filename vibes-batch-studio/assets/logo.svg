@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- PLACEHOLDER mark for Vibes Batch Studio. Replace this file with the real icon;
+       every page references assets/logo.svg, so swapping this one file updates the site. -->
+  <defs>
+    <linearGradient id="vbs-g" x1="0" y1="0" x2="1" y2="0.36">
+      <stop offset="0" stop-color="#2f6bff"/>
+      <stop offset="0.55" stop-color="#7b5cff"/>
+      <stop offset="1" stop-color="#ff4f7b"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#vbs-g)"/>
+  <path d="M36 36 L64 96 L92 36" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
