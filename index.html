@@ -11,6 +11,12 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#12110E" id="themeColor">
 <link rel="icon" href="assets/avatar.jpg">
+<link rel="preload" as="image" href="assets/icons/magnific.webp">
+<link rel="preload" as="image" href="assets/icons/higgsfield.webp">
+<link rel="preload" as="image" href="assets/icons/google-flow.webp">
+<link rel="preload" as="image" href="assets/icons/grok.webp">
+<link rel="preload" as="image" href="assets/icons/vibes.webp">
+<link rel="preload" as="image" href="assets/extension-placeholder.svg">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6NS0ZK07RT"></script>
 <script>
@@ -379,7 +385,7 @@
 
   <!-- header -->
   <div class="head">
-    <img class="me" src="assets/avatar.jpg" alt="">
+    <img class="me" src="assets/avatar-96.webp" width="38" height="38" fetchpriority="high" alt="">
     <div class="who">
       <h1>Deepak Thapa</h1>
       <div class="handle"><bdi>@curious-mgr</bdi></div>
@@ -471,30 +477,30 @@
   /* Add a new extension by appending one object. `stores` lists every listing
      it actually has; unreleased products can link to their product page. */
   var PRODUCTS = [
-    { id: "magnific", name: "Magnific Automation", icon: "assets/magnific-automation.png", accent: "#2563EB",
+    { id: "magnific", name: "Magnific Automation", icon: "assets/icons/magnific.webp", accent: "#2563EB",
       stores: {
         chrome: "https://chromewebstore.google.com/detail/magnific-automation-bulk/fpclkjidhbhdoeeokmjdlkcncdcmgeik",
         edge: "https://microsoftedge.microsoft.com/addons/detail/hllhdgmdiknaaepbkkleojkenfdgflgc",
         firefox: "https://addons.mozilla.org/en-US/firefox/addon/magnific-automation-in-bulk/"
       } },
-    { id: "higgsfield", name: "Higgsfield Automation", icon: "assets/higgsfield-automation.png", accent: "#65A30D",
+    { id: "higgsfield", name: "Higgsfield Automation", icon: "assets/icons/higgsfield.webp", accent: "#65A30D",
       stores: {
         chrome: "https://chromewebstore.google.com/detail/higgsfield-automation-bul/hdhkmndbgklmnccbdmmfloojokngplpc",
         edge: "https://microsoftedge.microsoft.com/addons/detail/jmanbhlemcjeaihdkefnahdiihiapahj",
         firefox: "https://addons.mozilla.org/en-US/firefox/addon/higgsfield-prompt-automation/"
       } },
-    { id: "googleFlow", name: "Google Flow Automation", icon: "assets/google-flow-automation.png?v=20260825", accent: "#7C3AED",
+    { id: "googleFlow", name: "Google Flow Automation", icon: "assets/icons/google-flow.webp", accent: "#7C3AED",
       plainIcon: true,
       url: "https://google-flow-automation.pages.dev/",
       stores: {
         chrome: "https://chromewebstore.google.com/detail/kfkojfkfjlmaemjocdidplabaaglgggi"
       } },
-    { id: "grok", name: "Grok Automation", icon: "assets/grok-automation.png?v=20260905", accent: "#F97316",
+    { id: "grok", name: "Grok Automation", icon: "assets/icons/grok.webp", accent: "#F97316",
       stores: {
         chrome: "https://chromewebstore.google.com/detail/grok-automation-bulk/agkcollpljeihfcnfpeepanhhiokgdjj"
       } },
     /* Not on any store yet: the row and button open its product page. */
-    { id: "vibes", name: "Vibes Automation", icon: "vibes-batch-studio/assets/logo.png", accent: "#7B5CFF",
+    { id: "vibes", name: "Vibes Automation", icon: "assets/icons/vibes.webp", accent: "#7B5CFF",
       comingSoon: true,
       url: "vibes-batch-studio/",
       stores: {} },
@@ -824,7 +830,7 @@
         /* whole row is a click target, but it's a mouse convenience only:
            kept out of the tab order so the visible button owns focus */
         (linked ? '<a class="hit" href="' + target.url + '"' + external + ' tabindex="-1" aria-hidden="true"></a>' : "") +
-        '<span class="icon' + (p.plainIcon ? " icon--plain" : "") + '"><img src="' + p.icon + '" alt="" loading="lazy"></span>' +
+        '<span class="icon' + (p.plainIcon ? " icon--plain" : "") + '"><img src="' + p.icon + '" width="34" height="34" decoding="async" alt=""></span>' +
         '<span class="txt"><span class="name">' + p.name + '</span>' +
         '<span class="meta"><span class="free-tag">' + t.free + '</span>' +
         '<span class="desc">' + t.desc[p.id] + "</span></span></span>" +
