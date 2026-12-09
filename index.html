@@ -911,11 +911,14 @@
   }
 
   /* ------------------------------------------------------------------
-     BACKGROUND — the Magarlabs dot-grid as a job pipeline.
-     The lattice is the track; packets route along it in right angles,
-     trailing a comet tail and pinging every node they cross, then retire
-     and respawn. Queued work flowing through, finishing, being replaced.
-     Nothing floats free: every motion follows the grid.
+     BACKGROUND — the Magarlabs dot-grid as a job pipeline, plus a few
+     floating tools drifting through the side margins.
+     - Lattice is drawn once to an offscreen canvas and blitted each frame.
+     - Every motion is time-based (dt), so it is equally smooth at 60, 120
+       or 144 Hz and doesn't lurch when a frame is dropped.
+     - Pointer and scroll are eased exponentially: nothing snaps.
+     - Floaters drift in from off-screen and out again, fade as they near
+       the reading column, and ease away from the pointer on a spring.
      ------------------------------------------------------------------ */
   var BG = (function () {
     var canvas = $("#bg");
@@ -928,19 +931,20 @@
     var GAP = 30;     // lattice spacing, px
     var DOT_R = 1;    // resting node radius
     var REACH = 150;  // pointer bloom radius
-    var TRAIL = 26;   // samples kept per packet — ~2 cells of streak, enough to read as travel
-    var FLASH = 26;   // node ping lifetime, frames
+    var TRAIL = 26;   // samples kept per packet
+    var FLASH = 0.45; // node ping lifetime, s
     var DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
     var w = 0, h = 0, dpr = 1, cols = 0, rows = 0;
     var tx = -9999, ty = -9999, px = -9999, py = -9999;
+    var sy = window.scrollY || 0;              // eased scroll position
     var dot = "rgba(0,0,0,.1)", hi = [37, 99, 235];
-    var packets = [], flashes = [];
+    var panel = "#1B1A16", line = "#2F2C26";
+    var packets = [], flashes = [], floaters = [];
+    var grid = document.createElement("canvas"), gctx = grid.getContext("2d");
 
-    /* The reading column is off limits — traffic belongs in the side margins.
-       Measured from <main> rather than hardcoded, so it tracks the layout. */
     var colL = 0, colR = 0, sideRoom = 0;
-    var FEATHER = 80;   // px over which traffic fades out as it nears the column
+    var FEATHER = 80;   // px over which things fade out as they near the column
     var MIN_ROOM = 70;  // narrower margins than this aren't worth animating
 
     function measureColumn() {
@@ -951,117 +955,302 @@
       sideRoom = Math.min(colL, w - colR);
     }
 
-    /* 1 out in the margins, 0 over the column, soft ramp between */
-    function clearance(x) {
+    /* 1 out in the margins, 0 over the column, soft ramp between.
+       `r` lets a sized object start fading when its edge, not its centre, nears. */
+    function clearance(x, r) {
+      r = r || 0;
       var d = x < colL ? colL - x : (x > colR ? x - colR : 0);
+      d -= r;
       if (d <= 0) return 0;
       return d >= FEATHER ? 1 : d / FEATHER;
     }
 
+    function ease(t) { return t * t * (3 - 2 * t); }  // smoothstep
+    function damp(rate, dt) { return 1 - Math.exp(-rate * dt); }
+
+    /* ---------- lattice, cached ---------- */
+    function paintGrid() {
+      grid.width = Math.round(w * dpr);
+      grid.height = Math.round(h * dpr);
+      gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gctx.clearRect(0, 0, w, h);
+      gctx.fillStyle = dot;
+      gctx.beginPath();
+      for (var i = 0; i <= cols; i++) {
+        for (var j = 0; j <= rows; j++) {
+          gctx.moveTo(i * GAP + DOT_R, j * GAP);
+          gctx.arc(i * GAP, j * GAP, DOT_R, 0, 6.2832);
+        }
+      }
+      gctx.fill();
+    }
+
+    /* ---------- packets ---------- */
     function makePacket() {
       var d = DIRS[(Math.random() * 4) | 0];
-      // spawn in a margin so packets start where they'll actually be seen
       var leftCols = Math.floor((colL - 6) / GAP);
       var rightCol0 = Math.ceil((colR + 6) / GAP);
       var ni;
       if (Math.random() < 0.5 && leftCols > 0) ni = (Math.random() * leftCols) | 0;
       else ni = rightCol0 + ((Math.random() * Math.max(1, cols - rightCol0)) | 0);
-
       return {
-        ni: ni,
-        nj: (Math.random() * rows) | 0,
+        ni: ni, nj: (Math.random() * rows) | 0,
         di: d[0], dj: d[1],
         t: Math.random(),
-        spd: 1.8 + Math.random() * 1.4,          // px per frame
+        spd: 108 + Math.random() * 84,      // px per second
         life: 0,
-        ttl: 300 + ((Math.random() * 420) | 0),  // frames before the job retires
-        trail: []
+        ttl: 5 + Math.random() * 7,         // seconds before the job retires
+        trail: [], acc: 0
       };
     }
 
-    function seed() {
-      packets = [];
-      flashes = [];
-      // no usable margin (phones, narrow windows) — lattice only, and no sim to run
-      if (sideRoom < MIN_ROOM) return;
-      // scale the fleet to the margin area, not the whole viewport
-      var n = Math.max(4, Math.min(16, Math.round((sideRoom * 2 * h) / 46000)));
-      for (var i = 0; i < n; i++) {
-        var p = makePacket();
-        p.life = (Math.random() * 200) | 0;      // stagger so they don't fade in unison
-        packets.push(p);
-      }
-    }
-
-    function step(p) {
-      p.life++;
-      p.t += p.spd / GAP;
-
+    function stepPacket(p, dt) {
+      p.life += dt;
+      p.t += (p.spd * dt) / GAP;
       while (p.t >= 1) {
         p.ni += p.di; p.nj += p.dj; p.t -= 1;
         if (flashes.length < 60) flashes.push({ x: p.ni * GAP, y: p.nj * GAP, age: 0 });
-        if (Math.random() < 0.3) {               // turn 90deg, never reverse
+        if (Math.random() < 0.3) {          // turn 90deg, never reverse
           var turnLeft = Math.random() < 0.5;
-          var ndi = turnLeft ? p.dj : -p.dj;
-          var ndj = turnLeft ? -p.di : p.di;
+          var ndi = turnLeft ? p.dj : -p.dj, ndj = turnLeft ? -p.di : p.di;
           p.di = ndi; p.dj = ndj;
         }
       }
-
       var off = p.ni < -1 || p.nj < -1 || p.ni > cols + 1 || p.nj > rows + 1;
       if (off || p.life > p.ttl) {
         var fresh = makePacket();
         for (var k in fresh) p[k] = fresh[k];
         return;
       }
-
-      p.trail.unshift({ x: (p.ni + p.di * p.t) * GAP, y: (p.nj + p.dj * p.t) * GAP });
-      if (p.trail.length > TRAIL) p.trail.pop();
+      // sample the trail at a fixed 60 Hz so its length is the same on any display
+      p.acc += dt;
+      var head = { x: (p.ni + p.di * p.t) * GAP, y: (p.nj + p.dj * p.t) * GAP };
+      if (!p.trail.length || p.acc >= 1 / 60) {
+        p.acc = 0;
+        p.trail.unshift(head);
+        if (p.trail.length > TRAIL) p.trail.pop();
+      } else {
+        p.trail[0] = head;
+      }
     }
 
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
+    /* ---------- floaters ---------- */
+    /* Line glyphs on a 24-unit grid: the kinds of work these tools batch. */
+    var GLYPHS = {
+      sparkle: function (c) {
+        c.beginPath();
+        c.moveTo(12, 2.5);
+        c.bezierCurveTo(12.8, 8.6, 15.4, 11.2, 21.5, 12);
+        c.bezierCurveTo(15.4, 12.8, 12.8, 15.4, 12, 21.5);
+        c.bezierCurveTo(11.2, 15.4, 8.6, 12.8, 2.5, 12);
+        c.bezierCurveTo(8.6, 11.2, 11.2, 8.6, 12, 2.5);
+        c.closePath(); c.stroke();
+      },
+      image: function (c) {
+        rr(c, 3, 4.5, 18, 15, 2.5); c.stroke();
+        c.beginPath(); c.arc(8.5, 9.5, 1.7, 0, 6.2832); c.stroke();
+        c.beginPath(); c.moveTo(3.5, 17); c.lineTo(9, 12.5); c.lineTo(13, 15.5);
+        c.lineTo(16, 13); c.lineTo(20.5, 16.5); c.stroke();
+      },
+      video: function (c) {
+        rr(c, 2.5, 6, 13.5, 12, 2.5); c.stroke();
+        c.beginPath(); c.moveTo(16, 10.5); c.lineTo(21.5, 7.5); c.lineTo(21.5, 16.5);
+        c.lineTo(16, 13.5); c.closePath(); c.stroke();
+      },
+      prompt: function (c) {
+        rr(c, 2.5, 4.5, 19, 15, 2.5); c.stroke();
+        c.beginPath(); c.moveTo(7, 9.5); c.lineTo(10, 12); c.lineTo(7, 14.5); c.stroke();
+        c.beginPath(); c.moveTo(12.5, 14.5); c.lineTo(17, 14.5); c.stroke();
+      },
+      wand: function (c) {
+        c.beginPath(); c.moveTo(4, 20); c.lineTo(15, 9); c.stroke();
+        c.beginPath(); c.moveTo(13, 7); c.lineTo(17, 11); c.stroke();
+        c.beginPath(); c.moveTo(19, 3); c.lineTo(19, 6); c.moveTo(17.5, 4.5); c.lineTo(20.5, 4.5); c.stroke();
+        c.beginPath(); c.moveTo(6, 4); c.lineTo(6, 7); c.moveTo(4.5, 5.5); c.lineTo(7.5, 5.5); c.stroke();
+      },
+      batch: function (c) {
+        rr(c, 7, 3, 14, 10, 2); c.stroke();
+        rr(c, 5, 7, 14, 10, 2); c.stroke();
+        rr(c, 3, 11, 14, 10, 2); c.stroke();
+      }
+    };
 
-      // the track: one batched path for the whole lattice
-      ctx.fillStyle = dot;
-      ctx.beginPath();
-      for (var i = 0; i <= cols; i++) {
-        var x = i * GAP;
-        for (var j = 0; j <= rows; j++) {
-          var y = j * GAP;
-          ctx.moveTo(x + DOT_R, y);
-          ctx.arc(x, y, DOT_R, 0, 6.2832);
+    /* Your own extensions float alongside the glyphs. */
+    var ICONS = ["magnific", "higgsfield", "google-flow", "grok", "vibes"];
+    var KINDS = [];
+    (function () {
+      var g = Object.keys(GLYPHS);
+      for (var i = 0; i < Math.max(g.length, ICONS.length); i++) {
+        if (ICONS[i]) KINDS.push({ img: ICONS[i] });
+        if (g[i]) KINDS.push({ glyph: g[i] });
+      }
+    })();
+    var images = {};
+
+    function rr(c, x, y, ww, hh, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + ww, y, x + ww, y + hh, r);
+      c.arcTo(x + ww, y + hh, x, y + hh, r);
+      c.arcTo(x, y + hh, x, y, r);
+      c.arcTo(x, y, x + ww, y, r);
+      c.closePath();
+    }
+
+    /* Each floater is rendered once into its own sprite; frames only blit it. */
+    function makeSprite(kind, size) {
+      var pad = 14;                              // room for the soft shadow / glow
+      var full = size + pad * 2;
+      var s = document.createElement("canvas");
+      s.width = s.height = Math.round(full * dpr);
+      var c = s.getContext("2d");
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var rgb = hi.join(",");
+
+      if (kind.img) {
+        var im = images[kind.img];
+        c.save();
+        c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 12; c.shadowOffsetY = 4;
+        rr(c, pad, pad, size, size, size * 0.24);
+        c.fillStyle = panel; c.fill();
+        c.restore();
+        if (im && im.complete && im.naturalWidth) {
+          c.save();
+          rr(c, pad, pad, size, size, size * 0.24); c.clip();
+          c.drawImage(im, pad, pad, size, size);
+          c.restore();
+        }
+        rr(c, pad + 0.5, pad + 0.5, size - 1, size - 1, size * 0.24);
+        c.strokeStyle = line; c.lineWidth = 1; c.stroke();
+      } else {
+        c.translate(pad, pad);
+        c.scale(size / 24, size / 24);
+        c.lineWidth = 1.5; c.lineCap = "round"; c.lineJoin = "round";
+        c.shadowColor = "rgba(" + rgb + ",.55)"; c.shadowBlur = 10;
+        c.strokeStyle = "rgba(" + rgb + ",.9)";
+        GLYPHS[kind.glyph](c);
+      }
+      return { canvas: s, full: full };
+    }
+
+    function rebuildSprites() {
+      for (var i = 0; i < floaters.length; i++) {
+        var f = floaters[i];
+        f.sprite = makeSprite(f.kind, f.size);
+      }
+    }
+
+    function loadImages() {
+      ICONS.forEach(function (n) {
+        var im = new Image();
+        im.decoding = "async";
+        im.onload = function () { rebuildSprites(); if (reduce) draw(0); };
+        im.src = "assets/icons/" + n + ".webp";
+        images[n] = im;
+      });
+    }
+
+    function makeFloater(i, anywhere) {
+      var kind = KINDS[i % KINDS.length];
+      var depth = 0.55 + Math.random() * 0.45;        // 1 = nearest
+      var size = Math.round((kind.img ? 30 : 26) * (0.8 + depth * 0.45));
+      var left = Math.random() < 0.5;
+      var x = left ? Math.random() * Math.max(colL - size, 1)
+                   : colR + size + Math.random() * Math.max(w - colR - size, 1);
+      var y = anywhere ? Math.random() * h : (Math.random() < 0.5 ? -size * 2 : h + size * 2);
+      y += sy * 0.25 * depth;                         // spawn relative to the parallaxed view
+      var speed = (7 + Math.random() * 9) * depth;    // px/s: slow, unhurried
+      var ang = Math.random() * 6.2832;
+      var f = {
+        kind: kind, size: size, depth: depth,
+        x: x, y: y,
+        dvx: Math.cos(ang) * speed * 0.6,             // drift: mostly vertical travel
+        dvy: (anywhere ? (Math.random() < 0.5 ? -1 : 1) : (y - sy * 0.25 * depth < 0 ? 1 : -1)) * speed,
+        vx: 0, vy: 0,
+        rot: (Math.random() - 0.5) * 0.5, vr: (Math.random() - 0.5) * 0.12,
+        bob: Math.random() * 6.2832, bobSpd: 0.4 + Math.random() * 0.5,
+        life: anywhere ? 2 : 0                        // fade-in clock, s
+      };
+      f.vx = f.dvx; f.vy = f.dvy;
+      f.sprite = makeSprite(kind, size);
+      return f;
+    }
+
+    function stepFloater(f, dt, i) {
+      f.life += dt;
+      // spring back toward the steady drift velocity
+      var k = damp(1.6, dt);
+      f.vx += (f.dvx - f.vx) * k;
+      f.vy += (f.dvy - f.vy) * k;
+
+      // ease away from the pointer
+      if (fine && px > -1000) {
+        var R = 150;
+        var dx = f.x - px, dy = f.y - parY(f) - py;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < R * R && d2 > 0.01) {
+          var d = Math.sqrt(d2), push = 1 - d / R;
+          push = push * push * 520 * f.depth;      // px/s^2
+          f.vx += (dx / d) * push * dt;
+          f.vy += (dy / d) * push * dt;
         }
       }
-      ctx.fill();
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+      f.rot += f.vr * dt;
+      f.bob += f.bobSpd * dt;
 
-      if (reduce) return;
+      // left the screen: re-enter from the opposite edge
+      var m = f.size * 2;
+      var ry = f.y - parY(f);
+      if (ry < -m - 40 || ry > h + m + 40 || f.x < -m - 40 || f.x > w + m + 40) {
+        floaters[i] = makeFloater(i, false);
+      }
+    }
+
+    /* scroll parallax: nearer floaters slide further */
+    function parY(f) { return sy * 0.25 * f.depth; }
+
+    function seed() {
+      packets = []; flashes = []; floaters = [];
+      if (sideRoom < MIN_ROOM) return;          // phones / narrow windows: lattice only
+      var n = Math.max(4, Math.min(16, Math.round((sideRoom * 2 * h) / 46000)));
+      for (var i = 0; i < n; i++) {
+        var p = makePacket();
+        p.life = Math.random() * 3;
+        packets.push(p);
+      }
+      var nf = Math.max(4, Math.min(12, Math.round((sideRoom * 2 * h) / 70000)));
+      for (var j = 0; j < nf; j++) floaters.push(makeFloater(j, true));
+    }
+
+    /* ---------- render ---------- */
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(grid, 0, 0, w, h);
+      if (reduce) { drawFloaters(t); return; }
 
       var rgb = hi[0] + "," + hi[1] + "," + hi[2];
 
-      // node pings, expanding and fading where a packet just landed
       for (var f = flashes.length - 1; f >= 0; f--) {
         var fl = flashes[f];
-        fl.age++;
-        if (fl.age > FLASH) { flashes.splice(f, 1); continue; }
         var cf = clearance(fl.x);
         if (cf <= 0) continue;
         var k = fl.age / FLASH;
         ctx.beginPath();
-        ctx.arc(fl.x, fl.y, DOT_R + k * 5.5, 0, 6.2832);
+        ctx.arc(fl.x, fl.y, DOT_R + ease(k) * 5.5, 0, 6.2832);
         ctx.strokeStyle = "rgba(" + rgb + "," + ((1 - k) * 0.3 * cf).toFixed(3) + ")";
         ctx.lineWidth = 1;
         ctx.stroke();
       }
 
-      // packets: comet tail + bright head
       ctx.lineCap = "round";
       for (var q = 0; q < packets.length; q++) {
         var p = packets[q];
-        var a = Math.min(p.life / 40, (p.ttl - p.life) / 40, 1);
+        var a = Math.min(p.life / 0.66, (p.ttl - p.life) / 0.66, 1);
         if (a <= 0 || !p.trail.length) continue;
+        a = ease(a);
         for (var s2 = 0; s2 < p.trail.length - 1; s2++) {
-          // per-segment, so a trail dissolves as it slides toward the column
           var cs = clearance(p.trail[s2].x);
           if (cs <= 0) continue;
           var fade = 1 - s2 / TRAIL;
@@ -1081,34 +1270,69 @@
         }
       }
 
-      // pointer bloom, dialled down so the packets stay the story
-      if (!fine || px < -1000) return;
-      var i0 = Math.floor((px - REACH) / GAP), i1 = Math.ceil((px + REACH) / GAP);
-      var j0 = Math.floor((py - REACH) / GAP), j1 = Math.ceil((py + REACH) / GAP);
-      for (var a2 = i0; a2 <= i1; a2++) {
-        var ax = a2 * GAP;
-        for (var b = j0; b <= j1; b++) {
-          var by = b * GAP;
-          var dx = ax - px, dy = by - py;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist > REACH) continue;
+      if (fine && px > -1000) {
+        var i0 = Math.floor((px - REACH) / GAP), i1 = Math.ceil((px + REACH) / GAP);
+        var j0 = Math.floor((py - REACH) / GAP), j1 = Math.ceil((py + REACH) / GAP);
+        for (var a2 = i0; a2 <= i1; a2++) {
+          var ax = a2 * GAP;
           var cb = clearance(ax);
           if (cb <= 0) continue;
-          var lit = 1 - dist / REACH;
-          lit *= lit;
-          ctx.beginPath();
-          ctx.arc(ax, by, DOT_R + lit * 1.5, 0, 6.2832);
-          ctx.fillStyle = "rgba(" + rgb + "," + (lit * 0.45 * cb).toFixed(3) + ")";
-          ctx.fill();
+          for (var b = j0; b <= j1; b++) {
+            var by = b * GAP;
+            var dx = ax - px, dy = by - py;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist > REACH) continue;
+            var lit = 1 - dist / REACH;
+            lit *= lit;
+            ctx.beginPath();
+            ctx.arc(ax, by, DOT_R + lit * 1.5, 0, 6.2832);
+            ctx.fillStyle = "rgba(" + rgb + "," + (lit * 0.45 * cb).toFixed(3) + ")";
+            ctx.fill();
+          }
         }
+      }
+
+      drawFloaters(t);
+    }
+
+    function drawFloaters(t) {
+      for (var i = 0; i < floaters.length; i++) {
+        var f = floaters[i];
+        var half = f.size / 2;
+        var x = f.x, y = f.y - parY(f) + Math.sin(f.bob) * 4 * f.depth;
+        var c = clearance(x, half);
+        if (c <= 0) continue;
+        var a = ease(Math.min(f.life / 1.6, 1)) * ease(c) * (0.35 + f.depth * 0.4);
+        if (a <= 0.004) continue;
+        var spr = f.sprite;
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.translate(x, y);
+        ctx.rotate(f.rot + Math.sin(f.bob * 0.7) * 0.05);
+        ctx.drawImage(spr.canvas, -spr.full / 2, -spr.full / 2, spr.full, spr.full);
+        ctx.restore();
       }
     }
 
-    function frame() {
-      for (var i = 0; i < packets.length; i++) step(packets[i]);
-      px += (tx - px) * 0.1;
-      py += (ty - py) * 0.1;
-      draw();
+    var last = 0;
+    function frame(now) {
+      var dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;  // clamp after tab switches
+      last = now;
+
+      var i;
+      for (i = 0; i < packets.length; i++) stepPacket(packets[i], dt);
+      for (i = flashes.length - 1; i >= 0; i--) {
+        flashes[i].age += dt;
+        if (flashes[i].age > FLASH) flashes.splice(i, 1);
+      }
+      for (i = 0; i < floaters.length; i++) stepFloater(floaters[i], dt, i);
+
+      var kp = damp(9, dt);
+      px += (tx - px) * kp;
+      py += (ty - py) * kp;
+      sy += ((window.scrollY || 0) - sy) * damp(7, dt);
+
+      draw(now);
       requestAnimationFrame(frame);
     }
 
@@ -1116,9 +1340,14 @@
       var cs = getComputedStyle(document.documentElement);
       var d = cs.getPropertyValue("--dot").trim();
       var a = cs.getPropertyValue("--dot-hi").trim();
+      var pn = cs.getPropertyValue("--panel").trim();
+      var ln = cs.getPropertyValue("--line-strong").trim();
       if (d) dot = d;
       if (a) hi = a.split(",").map(Number);
-      if (reduce) draw();
+      if (pn) panel = pn;
+      if (ln) line = ln;
+      if (w) { paintGrid(); rebuildSprites(); }
+      if (reduce) draw(0);
     }
 
     function resize() {
@@ -1132,20 +1361,26 @@
       cols = Math.ceil(w / GAP);
       rows = Math.ceil(h / GAP);
       measureColumn();   // must precede seed() — spawning is margin-relative
+      paintGrid();
       seed();
-      if (reduce) draw();
+      if (reduce) draw(0);
     }
 
+    var rTimer = 0;
     sync();
     resize();
-    window.addEventListener("resize", resize);
+    loadImages();
+    window.addEventListener("resize", function () {
+      clearTimeout(rTimer);
+      rTimer = setTimeout(resize, 120);   // re-seed once, after the drag settles
+    });
 
     if (fine && !reduce) {
       window.addEventListener("pointermove", function (e) {
         if (px < -1000) { px = e.clientX; py = e.clientY; }
         tx = e.clientX; ty = e.clientY;
       }, { passive: true });
-      document.addEventListener("pointerleave", function () { tx = -9999; ty = -9999; });
+      document.addEventListener("pointerleave", function () { tx = -9999; ty = -9999; px = -9999; py = -9999; });
     }
     if (!reduce) requestAnimationFrame(frame);
 
