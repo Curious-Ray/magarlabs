@@ -163,6 +163,24 @@
     background: #18A999;
     box-shadow: 0 2px 5px rgba(0,0,0,.3);
   }
+  .store-btn--soon {
+    border-color: rgba(123,92,255,.55);
+    background: rgba(123,92,255,.12);
+    color: inherit;
+    box-shadow: none;
+  }
+  .store-btn--soon:hover {
+    border-color: #7B5CFF;
+    background: rgba(123,92,255,.2);
+    box-shadow: none;
+  }
+  .store-btn--soon::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #7B5CFF;
+    flex-shrink: 0;
+  }
   .store-btn--firefox {
     border-color: #C65F0C;
     background: #F97316;
@@ -468,7 +486,12 @@
     { id: "grok", name: "Grok Automation", icon: "assets/grok-automation.png?v=20260905", accent: "#F97316",
       stores: {
         chrome: "https://chromewebstore.google.com/detail/grok-automation-bulk/agkcollpljeihfcnfpeepanhhiokgdjj"
-      } }
+      } },
+    /* Not on any store yet: the row and button open its product page. */
+    { id: "vibes", name: "Vibes Batch Studio", icon: "vibes-batch-studio/assets/logo.png", accent: "#7B5CFF",
+      comingSoon: true,
+      url: "vibes-batch-studio/",
+      stores: {} }
   ];
 
   /* Trust questions people shouldn't have to click to read. */
@@ -526,18 +549,19 @@
       support: "Support", changelog: "Changelog", close: "Close", email: "Email",
       languageLabel: "Language", themeLabel: "Theme",
       extensionsTitle: "Extensions", faqTitle: "FAQ",
-      install: "Install", view: "View", free: "Free",
+      install: "Install", view: "View", soon: "Coming soon", free: "Free",
       addTo: "Add to {browser}", welcome: "Thanks for installing. Here are the other free tools I've built.",
       contactTitle: "Something not working?",
       contactBlurb: "Tell me and I'll fix it. Everything here is free.",
       changelogBody: "Release notes and product pages:",
       supportSubject: "Support request",
-      footerNote: "Independent extensions. Not affiliated with Magnific, Higgsfield, Google, Grok or xAI.",
+      footerNote: "Independent extensions. Not affiliated with Magnific, Higgsfield, Google, Grok, xAI or Vibes.ai.",
       desc: {
         magnific: "Bulk image and video prompts on Magnific.",
         higgsfield: "Bulk image and video prompts on Higgsfield.",
         googleFlow: "Batch image and video prompts in Google Flow.",
-        grok: "Batch Grok image and video prompts."
+        grok: "Batch Grok image and video prompts.",
+        vibes: "Batch image, video and lip sync prompts on Vibes.ai."
       },
       faq: [
         ["It stops when I switch tabs or minimize.",
@@ -554,18 +578,19 @@
       support: "Hỗ trợ", changelog: "Nhật ký thay đổi", close: "Đóng", email: "Email",
       languageLabel: "Ngôn ngữ", themeLabel: "Giao diện",
       extensionsTitle: "Tiện ích", faqTitle: "Câu hỏi thường gặp",
-      install: "Cài đặt", view: "Xem", free: "Miễn phí",
+      install: "Cài đặt", view: "Xem", soon: "Sắp ra mắt", free: "Miễn phí",
       addTo: "Thêm vào {browser}", welcome: "Cảm ơn bạn đã cài đặt. Đây là những công cụ miễn phí khác tôi đã làm.",
       contactTitle: "Có gì đó không chạy?",
       contactBlurb: "Báo cho tôi và tôi sẽ sửa. Mọi thứ ở đây đều miễn phí.",
       changelogBody: "Ghi chú phát hành và trang sản phẩm:",
       supportSubject: "Yêu cầu hỗ trợ",
-      footerNote: "Tiện ích độc lập. Không liên kết với Magnific, Higgsfield, Google, Grok hay xAI.",
+      footerNote: "Tiện ích độc lập. Không liên kết với Magnific, Higgsfield, Google, Grok, xAI hay Vibes.ai.",
       desc: {
         magnific: "Chạy prompt ảnh và video hàng loạt trên Magnific.",
         higgsfield: "Chạy prompt ảnh và video hàng loạt trên Higgsfield.",
         googleFlow: "Chạy prompt ảnh và video hàng loạt trong Google Flow.",
-        grok: "Chạy prompt ảnh và video hàng loạt trong Grok."
+        grok: "Chạy prompt ảnh và video hàng loạt trong Grok.",
+        vibes: "Chạy prompt ảnh, video và lip sync hàng loạt trên Vibes.ai."
       },
       faq: [
         ["Nó dừng khi tôi chuyển tab hoặc thu nhỏ.",
@@ -582,18 +607,19 @@
       support: "サポート", changelog: "更新履歴", close: "閉じる", email: "メール",
       languageLabel: "言語", themeLabel: "テーマ",
       extensionsTitle: "拡張機能", faqTitle: "よくある質問",
-      install: "インストール", view: "表示", free: "無料",
+      install: "インストール", view: "表示", soon: "近日公開", free: "無料",
       addTo: "{browser} に追加", welcome: "インストールありがとうございます。私が作った他の無料ツールはこちらです。",
       contactTitle: "動きませんか？",
       contactBlurb: "教えてください。すぐ直します。ここにあるものはすべて無料です。",
       changelogBody: "リリースノートと製品ページ:",
       supportSubject: "サポートのお問い合わせ",
-      footerNote: "独立した拡張機能です。Magnific、Higgsfield、Google、Grok、xAI とは無関係です。",
+      footerNote: "独立した拡張機能です。Magnific、Higgsfield、Google、Grok、xAI、Vibes.ai とは無関係です。",
       desc: {
         magnific: "Magnific で画像・動画プロンプトを一括実行。",
         higgsfield: "Higgsfield で画像・動画プロンプトを一括実行。",
         googleFlow: "Google Flow で画像・動画プロンプトを一括実行。",
-        grok: "Grok で画像・動画プロンプトを一括実行。"
+        grok: "Grok で画像・動画プロンプトを一括実行。",
+        vibes: "Vibes.ai で画像・動画・リップシンクのプロンプトを一括実行。"
       },
       faq: [
         ["タブを切り替えたり最小化すると止まります。",
@@ -610,18 +636,19 @@
       support: "지원", changelog: "변경 내역", close: "닫기", email: "이메일",
       languageLabel: "언어", themeLabel: "테마",
       extensionsTitle: "확장 프로그램", faqTitle: "자주 묻는 질문",
-      install: "설치", view: "보기", free: "무료",
+      install: "설치", view: "보기", soon: "출시 예정", free: "무료",
       addTo: "{browser}에 추가", welcome: "설치해 주셔서 감사합니다. 제가 만든 다른 무료 도구입니다.",
       contactTitle: "작동하지 않나요?",
       contactBlurb: "알려주시면 고치겠습니다. 여기 있는 건 모두 무료입니다.",
       changelogBody: "릴리스 노트 및 제품 페이지:",
       supportSubject: "지원 요청",
-      footerNote: "독립 확장 프로그램입니다. Magnific, Higgsfield, Google, Grok, xAI와 무관합니다.",
+      footerNote: "독립 확장 프로그램입니다. Magnific, Higgsfield, Google, Grok, xAI, Vibes.ai와 무관합니다.",
       desc: {
         magnific: "Magnific에서 이미지·영상 프롬프트 일괄 실행.",
         higgsfield: "Higgsfield에서 이미지·영상 프롬프트 일괄 실행.",
         googleFlow: "Google Flow에서 이미지·영상 프롬프트 일괄 실행.",
-        grok: "Grok에서 이미지·영상 프롬프트 일괄 실행."
+        grok: "Grok에서 이미지·영상 프롬프트 일괄 실행.",
+        vibes: "Vibes.ai에서 이미지·영상·립싱크 프롬프트 일괄 실행."
       },
       faq: [
         ["탭을 바꾸거나 최소화하면 멈춥니다.",
@@ -638,18 +665,19 @@
       support: "支持", changelog: "更新日志", close: "关闭", email: "邮件",
       languageLabel: "语言", themeLabel: "主题",
       extensionsTitle: "扩展", faqTitle: "常见问题",
-      install: "安装", view: "查看", free: "免费",
+      install: "安装", view: "查看", soon: "即将推出", free: "免费",
       addTo: "添加到 {browser}", welcome: "感谢安装。这些是我做的其他免费工具。",
       contactTitle: "有什么不工作？",
       contactBlurb: "告诉我，我会修好。这里的一切都是免费的。",
       changelogBody: "更新说明和产品页面：",
       supportSubject: "支持请求",
-      footerNote: "独立扩展。与 Magnific、Higgsfield、Google、Grok 或 xAI 无关。",
+      footerNote: "独立扩展。与 Magnific、Higgsfield、Google、Grok、xAI 或 Vibes.ai 无关。",
       desc: {
         magnific: "在 Magnific 批量运行图片和视频提示词。",
         higgsfield: "在 Higgsfield 批量运行图片和视频提示词。",
         googleFlow: "在 Google Flow 批量运行图片和视频提示词。",
-        grok: "在 Grok 批量运行图片和视频提示词。"
+        grok: "在 Grok 批量运行图片和视频提示词。",
+        vibes: "在 Vibes.ai 批量运行图片、视频和对口型提示词。"
       },
       faq: [
         ["切换标签页或最小化后就停了。",
@@ -666,18 +694,19 @@
       support: "Soporte", changelog: "Novedades", close: "Cerrar", email: "Correo",
       languageLabel: "Idioma", themeLabel: "Tema",
       extensionsTitle: "Extensiones", faqTitle: "Preguntas frecuentes",
-      install: "Instalar", view: "Ver", free: "Gratis",
+      install: "Instalar", view: "Ver", soon: "Próximamente", free: "Gratis",
       addTo: "Añadir a {browser}", welcome: "Gracias por instalar. Estas son las otras herramientas gratuitas que he creado.",
       contactTitle: "¿Algo no funciona?",
       contactBlurb: "Dímelo y lo arreglo. Todo aquí es gratis.",
       changelogBody: "Notas de versión y páginas de producto:",
       supportSubject: "Solicitud de soporte",
-      footerNote: "Extensiones independientes. Sin afiliación con Magnific, Higgsfield, Google, Grok ni xAI.",
+      footerNote: "Extensiones independientes. Sin afiliación con Magnific, Higgsfield, Google, Grok, xAI ni Vibes.ai.",
       desc: {
         magnific: "Prompts de imagen y vídeo en lote en Magnific.",
         higgsfield: "Prompts de imagen y vídeo en lote en Higgsfield.",
         googleFlow: "Prompts de imagen y vídeo en lote en Google Flow.",
-        grok: "Prompts de imagen y vídeo en lote en Grok."
+        grok: "Prompts de imagen y vídeo en lote en Grok.",
+        vibes: "Prompts de imagen, vídeo y lip sync en lote en Vibes.ai."
       },
       faq: [
         ["Se detiene al cambiar de pestaña o minimizar.",
@@ -694,18 +723,19 @@
       support: "सहायता", changelog: "अपडेट लॉग", close: "बंद करें", email: "ईमेल",
       languageLabel: "भाषा", themeLabel: "थीम",
       extensionsTitle: "एक्सटेंशन", faqTitle: "सामान्य सवाल",
-      install: "इंस्टॉल", view: "देखें", free: "मुफ़्त",
+      install: "इंस्टॉल", view: "देखें", soon: "जल्द आ रहा है", free: "मुफ़्त",
       addTo: "{browser} में जोड़ें", welcome: "इंस्टॉल करने के लिए धन्यवाद। ये हैं मेरे बनाए बाकी मुफ़्त टूल।",
       contactTitle: "कुछ काम नहीं कर रहा?",
       contactBlurb: "बताइए, मैं ठीक कर दूँगा। यहाँ सब कुछ मुफ़्त है।",
       changelogBody: "रिलीज़ नोट्स और प्रोडक्ट पेज:",
       supportSubject: "सहायता अनुरोध",
-      footerNote: "स्वतंत्र एक्सटेंशन। Magnific, Higgsfield, Google, Grok या xAI से संबंधित नहीं।",
+      footerNote: "स्वतंत्र एक्सटेंशन। Magnific, Higgsfield, Google, Grok, xAI या Vibes.ai से संबंधित नहीं।",
       desc: {
         magnific: "Magnific पर इमेज और वीडियो प्रॉम्प्ट बल्क में।",
         higgsfield: "Higgsfield पर इमेज और वीडियो प्रॉम्प्ट बल्क में।",
         googleFlow: "Google Flow में इमेज और वीडियो प्रॉम्प्ट बल्क में।",
-        grok: "Grok में इमेज और वीडियो प्रॉम्प्ट बल्क में।"
+        grok: "Grok में इमेज और वीडियो प्रॉम्प्ट बल्क में।",
+        vibes: "Vibes.ai पर इमेज, वीडियो और लिप सिंक प्रॉम्प्ट बल्क में।"
       },
       faq: [
         ["टैब बदलते ही या मिनिमाइज़ करते ही रुक जाता है।",
@@ -722,18 +752,19 @@
       support: "الدعم", changelog: "سجل التغييرات", close: "إغلاق", email: "البريد",
       languageLabel: "اللغة", themeLabel: "المظهر",
       extensionsTitle: "الامتدادات", faqTitle: "الأسئلة الشائعة",
-      install: "تثبيت", view: "عرض", free: "مجاني",
+      install: "تثبيت", view: "عرض", soon: "قريبًا", free: "مجاني",
       addTo: "أضف إلى {browser}", welcome: "شكرًا لتثبيتك الامتداد. إليك بقية الأدوات المجانية التي صنعتها.",
       contactTitle: "شيء لا يعمل؟",
       contactBlurb: "أخبرني وسأصلحه. كل ما هنا مجاني.",
       changelogBody: "ملاحظات الإصدار وصفحات المنتج:",
       supportSubject: "طلب دعم",
-      footerNote: "امتدادات مستقلة. لا ترتبط بـ Magnific أو Higgsfield أو Google أو Grok أو xAI.",
+      footerNote: "امتدادات مستقلة. لا ترتبط بـ Magnific أو Higgsfield أو Google أو Grok أو xAI أو Vibes.ai.",
       desc: {
         magnific: "موجّهات صور وفيديو دفعة واحدة على Magnific.",
         higgsfield: "موجّهات صور وفيديو دفعة واحدة على Higgsfield.",
         googleFlow: "موجّهات صور وفيديو دفعة واحدة في Google Flow.",
-        grok: "موجّهات صور وفيديو دفعة واحدة في Grok."
+        grok: "موجّهات صور وفيديو دفعة واحدة في Grok.",
+        vibes: "موجّهات صور وفيديو ومزامنة شفاه دفعة واحدة على Vibes.ai."
       },
       faq: [
         ["يتوقّف عندما أنتقل بين التبويبات أو أصغّر النافذة.",
@@ -758,8 +789,12 @@
   function renderProducts(t) {
     $("#products").innerHTML = PRODUCTS.map(function (p) {
       var target = storeFor(p);
-      var label = target.browser ? t.addTo.replace("{browser}", BROWSER_LABEL[target.browser]) : t.view;
-      var storeClass = "btn btn--accent store-btn" + (target.browser ? " store-btn--" + target.browser : "");
+      var label = p.comingSoon ? t.soon
+        : target.browser ? t.addTo.replace("{browser}", BROWSER_LABEL[target.browser]) : t.view;
+      var shortLabel = p.comingSoon ? t.soon : target.browser ? t.install : t.view;
+      var storeClass = "btn btn--accent store-btn" +
+        (p.comingSoon ? " store-btn--soon" : target.browser ? " store-btn--" + target.browser : "");
+      var external = p.comingSoon ? "" : ' target="_blank" rel="noopener noreferrer"';
 
       var browsers = BROWSER_ORDER.filter(function (b) { return p.stores[b]; })
         .map(function (b) {
@@ -769,17 +804,17 @@
       return '<div class="row">' +
         /* whole row is a click target, but it's a mouse convenience only:
            kept out of the tab order so the visible button owns focus */
-        '<a class="hit" href="' + target.url + '" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>' +
+        '<a class="hit" href="' + target.url + '"' + external + ' tabindex="-1" aria-hidden="true"></a>' +
         '<span class="icon' + (p.plainIcon ? " icon--plain" : "") + '"><img src="' + p.icon + '" alt="" loading="lazy"></span>' +
         '<span class="txt"><span class="name">' + p.name + '</span>' +
         '<span class="meta"><span class="free-tag">' + t.free + '</span>' +
         '<span class="desc">' + t.desc[p.id] + "</span></span></span>" +
         '<span class="browsers">' + browsers + "</span>" +
-        '<a class="' + storeClass + '" href="' + target.url + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+        '<a class="' + storeClass + '" href="' + target.url + '"' + external + ' aria-label="' +
           p.name + " — " + label + '">' +
           '<span class="lbl-full">' + label + '</span>' +
-          '<span class="lbl-short">' + (target.browser ? t.install : t.view) + "</span>" +
-          STORE_ARROW +
+          '<span class="lbl-short">' + shortLabel + "</span>" +
+          (p.comingSoon ? "" : STORE_ARROW) +
         "</a></div>";
     }).join("");
   }
