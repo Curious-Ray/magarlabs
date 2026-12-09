@@ -18,7 +18,7 @@ Vibes Batch Studio takes over the repetitive loop of typing a prompt into Vibes.
 - Optional aspect ratio (16:9, 9:16, 1:1, 4:3, 3:4, 3:2, 2:3), sent as a request at the start of each prompt. Vibes has no aspect setting, so this is a request, not a guarantee.
 - Chain videos: each video starts from the previous video's last frame; if a link fails the batch stops.
 - Credit safety: a prompt counts as spent the moment Generate is clicked, so resuming never pays twice; a prompt Vibes never started is retried once; leftover Vibes dialogs are closed before each prompt; staged media is never discarded.
-- Dry run (Simulation mode): fills the composer and checks Generate without generating, downloading or uploading.
+- Free: no subscription, no in-app purchases, no daily caps of its own.
 - Auto-downloads with prompt-based filenames; CSV report export.
 - Tabs: Create, Queue, Library, Activity, Settings.
 

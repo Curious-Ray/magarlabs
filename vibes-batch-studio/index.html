@@ -43,6 +43,7 @@
     "description": "Vibes Batch Studio is an independent Chrome side-panel extension by Deepak Thapa. It batch-runs the user's own prompts in the user's own signed-in Vibes.ai project (Generate tab), one at a time, in Text to Video, Text to Image and Lip sync modes, and downloads the results. It uses the user's own Vibes account and credits and is not affiliated with Meta or Vibes.ai.",
     "author": { "@type": "Person", "name": "Deepak Thapa", "url": "https://curiousmgr.me/" },
     "publisher": { "@type": "Person", "name": "Deepak Thapa", "url": "https://curiousmgr.me/" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "featureList": [
       "Text to Video, Text to Image and Lip sync modes",
       "One prompt per line, with text-file import",
@@ -51,7 +52,7 @@
       "Random pause between prompts with a visible countdown",
       "Run only part of the list",
       "Credit-safe resume after a stop",
-      "Dry run (simulation) mode",
+      "Free, with no subscription or run limits",
       "Auto-downloads with prompt-based filenames and CSV report export"
     ]
   }
@@ -62,6 +63,11 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Vibes Batch Studio free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The extension is free, with no subscription, no in-app purchases and no daily caps of its own. Generations still use your own Vibes credits." }
+      },
       {
         "@type": "Question",
         "name": "Is Vibes Batch Studio affiliated with Meta or Vibes.ai?",
@@ -149,6 +155,7 @@
         <div class="hero__meta reveal" style="--d: 300ms;">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your account, your credits</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Never pays twice on resume</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free, no subscription</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No analytics or tracking</span>
         </div>
       </div>
@@ -226,8 +233,8 @@
 
           <article class="card reveal" style="--d: 120ms;">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg></div>
-            <h3 class="h3">Dry run first</h3>
-            <p>Simulation mode fills the composer and checks Generate without generating, downloading or uploading anything &mdash; a free rehearsal of the whole batch.</p>
+            <h3 class="h3">Free, no limits of its own</h3>
+            <p>No subscription, no in-app purchases and no daily caps. A batch runs until your list is done or Vibes stops it.</p>
           </article>
         </div>
       </div>
@@ -407,8 +414,12 @@
             <p>No. Open your Vibes project in Chrome, open the side panel, paste your prompts and press Start. There is no API key, script or command line.</p>
           </details>
           <details>
+            <summary>Is Vibes Batch Studio free?<span class="plus" aria-hidden="true">+</span></summary>
+            <p>Yes. The extension is free, with no subscription, no in-app purchases and no daily caps of its own. You only need a free account to sign in. Generations still use your own Vibes credits.</p>
+          </details>
+          <details>
             <summary>Does it give me Vibes credits?<span class="plus" aria-hidden="true">+</span></summary>
-            <p>No. Every generation uses your own Vibes account and your own credits. The extension does not provide credits and does not bypass Vibes limits or policies. Use a dry run first if you want to rehearse a batch for free.</p>
+            <p>No. Every generation uses your own Vibes account and your own credits. The extension does not provide credits and does not bypass Vibes limits or policies.</p>
           </details>
           <details>
             <summary>Will resuming a stopped batch charge me twice?<span class="plus" aria-hidden="true">+</span></summary>

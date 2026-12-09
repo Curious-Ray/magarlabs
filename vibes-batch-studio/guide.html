@@ -49,7 +49,6 @@
           <li><a href="#output">Resolution and aspect ratio</a></li>
           <li><a href="#chain">Chain videos</a></li>
           <li><a href="#range">Run only part of the list</a></li>
-          <li><a href="#dry-run">Dry run (Simulation mode)</a></li>
           <li><a href="#run">Start, Stop and the countdown</a></li>
           <li><a href="#tabs">Queue, Library and Activity</a></li>
           <li><a href="#downloads">Downloads and CSV export</a></li>
@@ -59,7 +58,7 @@
       </nav>
 
       <div class="callout">
-        <p><b>Before you start.</b> Vibes Batch Studio uses your own Vibes.ai account and your own credits. Every real (non-dry-run) prompt costs whatever Vibes charges for it. If you are new to the extension, do a <a href="guide#dry-run">dry run</a> first.</p>
+        <p><b>Before you start.</b> Vibes Batch Studio uses your own Vibes.ai account and your own credits. Every prompt costs whatever Vibes charges for it. The extension itself is free. If you are new to it, start with a short list of two or three prompts.</p>
       </div>
 
       <h2 id="install">1. Install the extension</h2>
@@ -124,15 +123,12 @@
 
       <h2 id="chain">8. Chain videos</h2>
       <p>In <b>Text &rarr; Video</b> with <b>Start &amp; end frames</b>, tick <b>Chain videos</b> to make a continuous sequence: each video starts from the last frame of the one before it. The extension uploads that frame to your project for you. Your own start and end frames apply to the first video only.</p>
-      <p>If one link in the chain fails, the batch <b>stops</b> rather than starting the later videos from nothing. Dry runs do not chain.</p>
+      <p>If one link in the chain fails, the batch <b>stops</b> rather than starting the later videos from nothing.</p>
 
       <h2 id="range">9. Run only part of the list</h2>
       <p>With more than one prompt, a <b>Run prompts N to M</b> row appears under the prompt box. Enter the first and last prompt numbers to run just that section. Press <b>All</b> to go back to the whole list.</p>
 
-      <h2 id="dry-run">10. Dry run (Simulation mode)</h2>
-      <p>Turn on <b>Simulation mode</b> on the <b>Settings</b> tab. The Start button becomes <b>Start dry run</b>. A dry run fills the Vibes composer and checks that Generate is ready for each prompt, but it <b>does not generate, download or upload anything</b>, so it costs no credits. Use it to check a new list or a new setup, then switch Simulation mode off for the real run.</p>
-
-      <h2 id="run">11. Start, Stop and the countdown</h2>
+      <h2 id="run">10. Start, Stop and the countdown</h2>
       <ul>
         <li>Press <b>Start</b>. Prompts run <b>one at a time</b>.</li>
         <li>Between prompts the extension waits a random pause &mdash; <b>8 to 15 seconds</b> by default. Change it under <b>Pause between prompts (seconds)</b> on the <b>Settings</b> tab, anywhere from 0 to 120 seconds.</li>
@@ -141,24 +137,23 @@
       </ul>
       <p>Before each prompt, the extension closes any leftover Vibes dialogs. Media you staged is never discarded.</p>
 
-      <h2 id="tabs">12. Queue, Library and Activity</h2>
+      <h2 id="tabs">11. Queue, Library and Activity</h2>
       <ul>
         <li><b>Queue</b> &mdash; the current run: overall progress and the state of every prompt.</li>
         <li><b>Library</b> &mdash; generated outputs and uploads, kept locally on your device. Search it and switch between grid and list view.</li>
         <li><b>Activity</b> &mdash; an event log of what the extension did, plus version details. It never records your prompt text. <b>Copy</b> puts it on your clipboard for a support message.</li>
-        <li><b>Settings</b> &mdash; Simulation mode, auto-download, download folder, and the pause range.</li>
+        <li><b>Settings</b> &mdash; auto-download, download folder, and the pause range.</li>
       </ul>
 
-      <h2 id="downloads">13. Downloads and CSV export</h2>
+      <h2 id="downloads">12. Downloads and CSV export</h2>
       <ul>
         <li>With <b>Auto-download</b> on, each result is saved through Chrome's normal download flow, straight from Vibes' own servers.</li>
         <li>Set a <b>Download folder</b> on the Settings tab to keep a batch together in a folder inside your Downloads. Leave it empty to save to Downloads itself.</li>
         <li>Filenames are based on the prompt, so you can tell results apart at a glance.</li>
         <li>Press <b>Export CSV</b> to save a report of the run.</li>
       </ul>
-      <p>Downloads are off while Simulation mode is on.</p>
 
-      <h2 id="resume">14. Resume after a stop</h2>
+      <h2 id="resume">13. Resume after a stop</h2>
       <p>If a batch stops &mdash; you pressed Stop, the tab was closed or reloaded, or something went wrong &mdash; reopen the same Vibes project and press <b>Start</b> again with the same prompts and settings. The extension skips prompts that were already paid for:</p>
       <ul>
         <li>A prompt counts as <b>spent the moment Generate is clicked</b>, so resuming never pays for it twice.</li>
@@ -166,7 +161,7 @@
       </ul>
       <p>If you change the prompt list or the settings, the run is treated as a new batch.</p>
 
-      <h2 id="troubleshooting">15. Troubleshooting and help</h2>
+      <h2 id="troubleshooting">14. Troubleshooting and help</h2>
       <h3>The panel looks stuck or out of date</h3>
       <p>Press <b>Reload</b> in the panel header (&ldquo;Fix a stale panel&rdquo;). It reloads the extension in a few seconds. Then reload the Vibes tab and try again.</p>
       <h3>Nothing happens when I press Start</h3>

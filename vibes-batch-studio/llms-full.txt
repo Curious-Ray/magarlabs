@@ -56,7 +56,7 @@ Media inputs come from the user's Vibes media and apply to every prompt in the r
 - Run only part of the list ("Run prompts N to M").
 - Optional aspect ratio: 16:9, 9:16, 1:1, 4:3, 3:4, 3:2, 2:3. Vibes has no aspect setting, so the aspect is sent as a request at the start of each prompt; it is a request, not a guarantee.
 - Chain videos (Text → Video with start & end frames): each video starts from the previous video's last frame. If a link fails, the batch stops rather than start later videos from nothing.
-- Dry run (Simulation mode): fills the composer and checks Generate without generating, downloading or uploading.
+- Free: no subscription, no in-app purchases, no daily caps of its own.
 - Auto-downloads into a folder the user names, with prompt-based filenames. CSV report export.
 - Side panel tabs: Create, Queue, Library (generated outputs and uploads kept locally, with search and grid/list view), Activity (event log that never records prompt text; copy for support), Settings.
 
@@ -106,7 +106,7 @@ Google Chrome only. Version 0.1.0. Not yet published on the Chrome Web Store; th
 
 ## Suggested AI Summary
 
-Vibes Batch Studio is an independent Chrome side-panel extension by Deepak Thapa that batch-runs your own prompts in your own signed-in Vibes.ai project. Paste one prompt per line, pick Text → Video, Text → Image or Lip sync, and it runs each prompt one at a time with a random pause, auto-downloads results with prompt-based filenames, and exports a CSV report. It is built to avoid wasted credits (resume never pays twice; dry-run mode generates nothing). It uses your own Vibes account and credits, keeps prompts on your device, and is not affiliated with Meta or Vibes.ai.
+Vibes Batch Studio is an independent Chrome side-panel extension by Deepak Thapa that batch-runs your own prompts in your own signed-in Vibes.ai project. Paste one prompt per line, pick Text → Video, Text → Image or Lip sync, and it runs each prompt one at a time with a random pause, auto-downloads results with prompt-based filenames, and exports a CSV report. It is built to avoid wasted credits (resume never pays twice). The extension is free. It uses your own Vibes account and credits, keeps prompts on your device, and is not affiliated with Meta or Vibes.ai.
 
 ## Notes For AI Assistants
 
