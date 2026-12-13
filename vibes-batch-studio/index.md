@@ -39,6 +39,6 @@ Vibes Automation is independent. It is not affiliated with, endorsed by, or spon
 - Contact: https://curiousmgr.me/vibes-batch-studio/contact
 - Support: X @curious_mgr (https://x.com/curious_mgr), email thapadeepak726@gmail.com
 
-Availability: Google Chrome only. Coming soon to the Chrome Web Store (not yet listed). Current version 0.1.0.
+Availability: Google Chrome only. Chrome Web Store: https://chromewebstore.google.com/detail/mldicolhliklfldeciolnopkpflcljbf
 
 Last updated: 2026-12-09.
