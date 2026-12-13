@@ -1,0 +1,101 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/magnific-automation",
+      "destination": "/magnific-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/higgsfield-automation",
+      "destination": "/higgsfield-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/flow-automation",
+      "destination": "/flow-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/vibes-batch-studio",
+      "destination": "/vibes-batch-studio/",
+      "permanent": true
+    },
+    {
+      "source": "/magnific-automation/privacy(\\.html)?",
+      "destination": "/privacy#magnific",
+      "permanent": true
+    },
+    {
+      "source": "/magnific-automation/terms(\\.html)?",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/magnific-automation/contact(\\.html)?",
+      "destination": "/support#magnific",
+      "permanent": true
+    },
+    {
+      "source": "/magnific-automation/refund(\\.html)?",
+      "destination": "/refund",
+      "permanent": true
+    },
+    {
+      "source": "/higgsfield-automation/privacy(\\.html)?",
+      "destination": "/privacy#higgsfield",
+      "permanent": true
+    },
+    {
+      "source": "/higgsfield-automation/terms(\\.html)?",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/higgsfield-automation/contact(\\.html)?",
+      "destination": "/support#higgsfield",
+      "permanent": true
+    },
+    {
+      "source": "/flow-automation/privacy(\\.html)?",
+      "destination": "/privacy#flow",
+      "permanent": true
+    },
+    {
+      "source": "/flow-automation/terms(\\.html)?",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/flow-automation/contact(\\.html)?",
+      "destination": "/support#flow",
+      "permanent": true
+    },
+    {
+      "source": "/vibes-batch-studio/contact(\\.html)?",
+      "destination": "/support#vibes",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(webp|png|jpg|jpeg|svg|gif|ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)\\.(css|js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    }
+  ]
+}
