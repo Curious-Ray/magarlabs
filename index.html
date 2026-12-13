@@ -266,6 +266,7 @@
     font-weight: 600;
     line-height: 1.3;
   }
+  .row a.name:hover { text-decoration: underline; text-underline-offset: 3px; }
   .row .meta {
     display: flex;
     align-items: center;
@@ -478,12 +479,14 @@
      it actually has; unreleased products can link to their product page. */
   var PRODUCTS = [
     { id: "magnific", name: "Magnific Automation", icon: "assets/icons/magnific.webp", accent: "#2563EB",
+      url: "magnific-automation/",
       stores: {
         chrome: "https://chromewebstore.google.com/detail/magnific-automation-bulk/fpclkjidhbhdoeeokmjdlkcncdcmgeik",
         edge: "https://microsoftedge.microsoft.com/addons/detail/hllhdgmdiknaaepbkkleojkenfdgflgc",
         firefox: "https://addons.mozilla.org/en-US/firefox/addon/magnific-automation-in-bulk/"
       } },
     { id: "higgsfield", name: "Higgsfield Automation", icon: "assets/icons/higgsfield.webp", accent: "#65A30D",
+      url: "higgsfield-automation/",
       stores: {
         chrome: "https://chromewebstore.google.com/detail/higgsfield-automation-bul/hdhkmndbgklmnccbdmmfloojokngplpc",
         edge: "https://microsoftedge.microsoft.com/addons/detail/jmanbhlemcjeaihdkefnahdiihiapahj",
@@ -491,7 +494,7 @@
       } },
     { id: "googleFlow", name: "Google Flow Automation", icon: "assets/icons/google-flow.webp", accent: "#7C3AED",
       plainIcon: true,
-      url: "https://google-flow-automation.pages.dev/",
+      url: "flow-automation/",
       stores: {
         chrome: "https://chromewebstore.google.com/detail/kfkojfkfjlmaemjocdidplabaaglgggi"
       } },
@@ -831,7 +834,9 @@
            kept out of the tab order so the visible button owns focus */
         (linked ? '<a class="hit" href="' + target.url + '"' + external + ' tabindex="-1" aria-hidden="true"></a>' : "") +
         '<span class="icon' + (p.plainIcon ? " icon--plain" : "") + '"><img src="' + p.icon + '" width="34" height="34" decoding="async" alt=""></span>' +
-        '<span class="txt"><span class="name">' + p.name + '</span>' +
+        '<span class="txt">' + (p.url && !p.comingSoon
+          ? '<a class="name" href="' + p.url + '">' + p.name + '</a>'
+          : '<span class="name">' + p.name + '</span>') +
         '<span class="meta"><span class="free-tag">' + t.free + '</span>' +
         '<span class="desc">' + t.desc[p.id] + "</span></span></span>" +
         '<span class="browsers">' + browsers + "</span>" +
