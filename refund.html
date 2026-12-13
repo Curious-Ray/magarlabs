@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund Policy — Magarlabs</title>
+<meta name="description" content="Refunds for Magarlabs browser extensions.">
+<meta name="author" content="Deepak Thapa">
+<link rel="canonical" href="https://curiousmgr.me/refund">
+<meta property="og:title" content="Refund Policy — Magarlabs">
+<meta property="og:description" content="Refunds for Magarlabs browser extensions.">
+<meta property="og:url" content="https://curiousmgr.me/refund">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/avatar.jpg">
+<script>
+  /* Before first paint, so a saved light choice never flashes dark. */
+  (function () { try { if (localStorage.getItem("ma-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/assets/site/legal.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/assets/avatar-96.webp" width="30" height="30" alt="">Magarlabs</a>
+    <nav aria-label="Site"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund" aria-current="page">Refunds</a><a href="/support">Support</a></nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch colour theme">
+      <svg class="ico-sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="ico-moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </header>
+  <main>
+
+    <p class="eyebrow">Refund policy</p>
+    <h1>Fair, and in writing.</h1>
+    <p class="updated">Last updated: 13 December 2026</p>
+    <div class="summary"><p><strong>The short version.</strong> All the extensions are free right now, so there's nothing to refund. If a paid option is introduced, every purchase comes with a 7-day money-back guarantee, no questions asked.</p></div>
+
+    <h2>1. Free use (today)</h2>
+    <p>Magnific Automation, Higgsfield Automation, Flow Automation and Vibes Automation are free. If an extension doesn't work for you, just remove it from your browser.</p>
+
+    <h2>2. Paid purchases</h2>
+    <p>If paid pricing is introduced, every new purchase includes a 7-day money-back guarantee. If you're not happy for any reason within 7 days of buying, you get a full refund.</p>
+
+    <h2>3. How to ask for a refund</h2>
+    <p>Use the <a href="/support">support page</a>, or email <a href="mailto:thapadeepak726@gmail.com?subject=Refund%20request">thapadeepak726@gmail.com</a> from the address you used to buy. Please include:</p>
+    <ul>
+      <li>your order or transaction ID, from your Dodo Payments receipt;</li>
+      <li>a short reason, if you like — “I just want a refund” is fine.</li>
+    </ul>
+    <p>Refunds are processed through Dodo Payments within 3 business days. How long it takes to appear on your statement depends on your bank or card issuer, usually 5–10 business days.</p>
+
+    <h2>4. After 7 days</h2>
+    <p>After 7 days, refunds are at the developer's discretion. If you have an exceptional situation, get in touch and we'll work something out. Requests that look like abuse, such as repeated buy-and-refund patterns, may be refused.</p>
+
+    <h2>5. Chargebacks</h2>
+    <p>Please contact us before filing a chargeback. Chargebacks are slow and costly for both sides, and an email almost always gets you a faster refund.</p>
+
+    <h2>6. Credits on AI websites</h2>
+    <p>This policy covers only purchases made from us. Credits, plans or subscriptions bought on Magnific, Higgsfield, Google Flow or Vibes.ai are refunded by those services under their own policies.</p>
+
+    <h2>7. Contact</h2>
+    <p>Questions? Visit the <a href="/support">support page</a>.</p>
+
+  </main>
+  <footer>
+    <nav aria-label="Footer"><a href="/">All extensions</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a><a href="/support">Support</a></nav>
+    <p>Independent extensions. Not affiliated with Magnific, Freepik, Higgsfield, Google, Meta or Vibes.ai.</p>
+    <p>© 2026 Deepak Thapa · Kathmandu, Nepal</p>
+  </footer>
+</div>
+<script>
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var light = document.documentElement.getAttribute("data-theme") !== "light";
+    if (light) document.documentElement.setAttribute("data-theme", "light");
+    else document.documentElement.removeAttribute("data-theme");
+    try { localStorage.setItem("ma-theme", light ? "light" : "dark"); } catch (e) {}
+  });
+</script>
+</body>
+</html>

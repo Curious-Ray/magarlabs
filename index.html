@@ -346,6 +346,9 @@
   /* ---------- footer ---------- */
   footer { margin-top: 26px; }
   footer p { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-3); }
+  footer .legal { margin-top: 8px; }
+  footer .legal a { color: var(--ink-2); text-decoration: none; }
+  footer .legal a:hover { color: var(--ink); text-decoration: underline; }
   footer .rights { font-family: var(--f-mono); margin-top: 5px; }
 
   /* ---------- modal ---------- */
@@ -406,7 +409,7 @@
       <button class="btn btn--icon" id="changelogBtn">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
       </button>
-      <a class="btn" id="supportBtn" href="#">
+      <a class="btn" id="supportBtn" href="support">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
         <span data-i18n="support">Support</span>
       </a>
@@ -453,6 +456,7 @@
 
   <footer>
     <p data-i18n="footerNote"></p>
+    <p class="legal"><a href="privacy">Privacy</a> · <a href="terms">Terms</a> · <a href="refund">Refunds</a> · <a href="support">Support</a></p>
     <p class="rights">© 2026 Deepak Thapa</p>
   </footer>
 
@@ -891,7 +895,6 @@
       if (val) el.textContent = val;
     });
 
-    $("#supportBtn").href = mailto(t.supportSubject);
     $("#emailBtn").href = mailto(t.supportSubject);
     /* these collapse to icon-only, so name them explicitly */
     $("#langBtn").setAttribute("aria-label", t.languageLabel + ": " + meta.name);

@@ -81,14 +81,14 @@ Firebase Authentication: email and password with email verification, or optional
 - Support reports are only sent if the user copies and sends them.
 
 Privacy policy:
-https://curiousmgr.me/vibes-batch-studio/privacy
+https://curiousmgr.me/privacy
 
 ## Support And Legal Pages
 
 - Guide: https://curiousmgr.me/vibes-batch-studio/guide
-- Privacy Policy: https://curiousmgr.me/vibes-batch-studio/privacy
-- Terms: https://curiousmgr.me/vibes-batch-studio/terms
-- Contact: https://curiousmgr.me/vibes-batch-studio/contact
+- Privacy Policy: https://curiousmgr.me/privacy
+- Terms: https://curiousmgr.me/terms
+- Contact: https://curiousmgr.me/support
 - X: @curious_mgr (https://x.com/curious_mgr)
 - Email: thapadeepak726@gmail.com
 - Author: Deepak Thapa (https://curiousmgr.me/); portfolio: https://www.deepakthapa.dev/

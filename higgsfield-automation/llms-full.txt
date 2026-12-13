@@ -81,13 +81,13 @@ Higgsfield Automation runs in the user's browser against the Higgsfield page and
 The extension may store settings and workflow preferences in browser extension storage. Downloads use browser download capabilities.
 
 Public privacy policy:
-https://curiousmgr.me/higgsfield-automation/privacy
+https://curiousmgr.me/privacy
 
 ## Support And Legal Pages
 
-- Privacy Policy: https://curiousmgr.me/higgsfield-automation/privacy
-- Terms: https://curiousmgr.me/higgsfield-automation/terms
-- Contact: https://curiousmgr.me/higgsfield-automation/contact
+- Privacy Policy: https://curiousmgr.me/privacy
+- Terms: https://curiousmgr.me/terms
+- Contact: https://curiousmgr.me/support
 - User Guide: https://higgsfield-automation.pages.dev/guide
 
 ## Hosted Architecture

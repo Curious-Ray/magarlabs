@@ -114,15 +114,15 @@ Magnific Automation runs in the user's browser. It uses the Magnific page and br
 The extension may store local settings such as batch preferences, language choice, filename options, and queue-related state in browser extension storage. Downloads use the browser download flow.
 
 Public privacy policy:
-https://curiousmgr.me/magnific-automation/privacy
+https://curiousmgr.me/privacy
 
 ## Support And Legal Pages
 
 - Landing Page Markdown: https://curiousmgr.me/magnific-automation/index.md
-- Privacy Policy: https://curiousmgr.me/magnific-automation/privacy
-- Terms: https://curiousmgr.me/magnific-automation/terms
-- Contact: https://curiousmgr.me/magnific-automation/contact
-- Refund Policy: https://curiousmgr.me/magnific-automation/refund
+- Privacy Policy: https://curiousmgr.me/privacy
+- Terms: https://curiousmgr.me/terms
+- Contact: https://curiousmgr.me/support
+- Refund Policy: https://curiousmgr.me/refund
 - User Guide: https://magnific-automation.pages.dev/guide
 - Frame Pair Logic Guide: https://magnific-automation.pages.dev/frame-pair-logic
 

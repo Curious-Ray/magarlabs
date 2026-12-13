@@ -34,9 +34,9 @@ Vibes Automation is independent. It is not affiliated with, endorsed by, or spon
 
 - Product page: https://curiousmgr.me/vibes-batch-studio/
 - Guide: https://curiousmgr.me/vibes-batch-studio/guide
-- Privacy: https://curiousmgr.me/vibes-batch-studio/privacy
-- Terms: https://curiousmgr.me/vibes-batch-studio/terms
-- Contact: https://curiousmgr.me/vibes-batch-studio/contact
+- Privacy: https://curiousmgr.me/privacy
+- Terms: https://curiousmgr.me/terms
+- Contact: https://curiousmgr.me/support
 - Support: X @curious_mgr (https://x.com/curious_mgr), email thapadeepak726@gmail.com
 
 Availability: Google Chrome only. Chrome Web Store: https://chromewebstore.google.com/detail/mldicolhliklfldeciolnopkpflcljbf

@@ -87,14 +87,14 @@ Flow Automation runs in the user's browser. It uses the Flow page and browser se
 The extension stores local settings such as batch preferences, filename options, and queue-related state in browser extension storage. Downloads use the browser download flow.
 
 Public privacy policy:
-https://curiousmgr.me/flow-automation/privacy
+https://curiousmgr.me/privacy
 
 ## Support And Legal Pages
 
 - Landing Page Markdown: https://curiousmgr.me/flow-automation/index.md
-- Privacy Policy: https://curiousmgr.me/flow-automation/privacy
-- Terms: https://curiousmgr.me/flow-automation/terms
-- Contact: https://curiousmgr.me/flow-automation/contact
+- Privacy Policy: https://curiousmgr.me/privacy
+- Terms: https://curiousmgr.me/terms
+- Contact: https://curiousmgr.me/support
 
 ## Distribution
 
