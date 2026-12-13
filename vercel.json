@@ -18,8 +18,8 @@
       "permanent": true
     },
     {
-      "source": "/vibes-batch-studio",
-      "destination": "/vibes-batch-studio/",
+      "source": "/vibes-automation",
+      "destination": "/vibes-automation/",
       "permanent": true
     },
     {
@@ -73,8 +73,23 @@
       "permanent": true
     },
     {
+      "source": "/vibes-automation/contact(\\.html)?",
+      "destination": "/support#vibes",
+      "permanent": true
+    },
+    {
       "source": "/vibes-batch-studio/contact(\\.html)?",
       "destination": "/support#vibes",
+      "permanent": true
+    },
+    {
+      "source": "/vibes-batch-studio",
+      "destination": "/vibes-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/vibes-batch-studio/((?!privacy|terms).*)",
+      "destination": "/vibes-automation/$1",
       "permanent": true
     }
   ],

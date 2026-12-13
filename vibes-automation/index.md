@@ -24,7 +24,7 @@ Vibes Automation takes over the repetitive loop of typing a prompt into Vibes.ai
 
 ## Privacy
 
-Prompts, settings, the library and the activity log stay in local extension storage on your device. The activity log never records prompt text. Sign-in (email and password with email verification, or Google) is handled by Google Firebase Authentication. No analytics or tracking. The extension downloads a small data-only selector/config file from vibes-batch-studio.pages.dev (Cloudflare) to keep up with Vibes page changes. Support reports are only sent if you copy and send them yourself.
+Prompts, settings, the library and the activity log stay in local extension storage on your device. The activity log never records prompt text. Sign-in (email and password with email verification, or Google) is handled by Google Firebase Authentication. No analytics or tracking. The extension downloads a small data-only selector/config file from vibes-automation.pages.dev (Cloudflare) to keep up with Vibes page changes. Support reports are only sent if you copy and send them yourself.
 
 ## Affiliation
 
@@ -32,8 +32,8 @@ Vibes Automation is independent. It is not affiliated with, endorsed by, or spon
 
 ## Links
 
-- Product page: https://curiousmgr.me/vibes-batch-studio/
-- Guide: https://curiousmgr.me/vibes-batch-studio/guide
+- Product page: https://curiousmgr.me/vibes-automation/
+- Guide: https://curiousmgr.me/vibes-automation/guide
 - Privacy: https://curiousmgr.me/privacy
 - Terms: https://curiousmgr.me/terms
 - Contact: https://curiousmgr.me/support

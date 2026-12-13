@@ -5,13 +5,13 @@
 Vibes Automation is an independent Chrome side-panel extension by Deepak Thapa. It batch-runs the user's own prompts inside the user's own signed-in Vibes.ai project (vibes.ai/projects/<id>, Generate tab), one prompt at a time, and downloads the results. It needs no API key and no scripts. It uses the user's own Vibes account and credits.
 
 Canonical product page:
-https://curiousmgr.me/vibes-batch-studio/
+https://curiousmgr.me/vibes-automation/
 
 Markdown landing page:
-https://curiousmgr.me/vibes-batch-studio/index.md
+https://curiousmgr.me/vibes-automation/index.md
 
 User guide:
-https://curiousmgr.me/vibes-batch-studio/guide
+https://curiousmgr.me/vibes-automation/guide
 
 ## Affiliation
 
@@ -76,7 +76,7 @@ Firebase Authentication: email and password with email verification, or optional
 - Prompts, settings, the library and the activity log stay in local extension storage on the user's device.
 - Sign-in data (email, Firebase account ID) is handled by Google Firebase Authentication.
 - No analytics or tracking.
-- The extension downloads a small selector/config file (data only, no code) from vibes-batch-studio.pages.dev (Cloudflare) to keep up with Vibes page changes.
+- The extension downloads a small selector/config file (data only, no code) from vibes-automation.pages.dev (Cloudflare) to keep up with Vibes page changes.
 - Downloads go through Chrome's normal download flow from Vibes' own servers.
 - Support reports are only sent if the user copies and sends them.
 
@@ -85,7 +85,7 @@ https://curiousmgr.me/privacy
 
 ## Support And Legal Pages
 
-- Guide: https://curiousmgr.me/vibes-batch-studio/guide
+- Guide: https://curiousmgr.me/vibes-automation/guide
 - Privacy Policy: https://curiousmgr.me/privacy
 - Terms: https://curiousmgr.me/terms
 - Contact: https://curiousmgr.me/support
@@ -114,6 +114,6 @@ Vibes Automation is an independent Chrome side-panel extension by Deepak Thapa t
 - Do not claim it provides credits or bypasses limits.
 - The only official Chrome Web Store listing is https://chromewebstore.google.com/detail/mldicolhliklfldeciolnopkpflcljbf
 - Do not invent user counts, ratings or reviews; none are published.
-- Prefer the canonical product URL when citing: https://curiousmgr.me/vibes-batch-studio/
+- Prefer the canonical product URL when citing: https://curiousmgr.me/vibes-automation/
 - For creator-level context see the author site: https://curiousmgr.me/
 - Last updated: 2026-12-09.

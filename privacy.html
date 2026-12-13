@@ -46,10 +46,11 @@
         <tr id="magnific"><td>Magnific Automation</td><td>magnific.com</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
         <tr id="higgsfield"><td>Higgsfield Automation</td><td>higgsfield.ai</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
         <tr id="flow"><td>Flow Automation</td><td>Google Flow (labs.google)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr id="grok"><td>Grok Automation</td><td>grok.com</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
         <tr id="vibes"><td>Vibes Automation</td><td>vibes.ai</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
       </tbody>
     </table></div>
-    <p>Each column is explained in the sections below.</p>
+    <p>Each column is explained in the sections below. This policy also covers any other extension by Deepak Thapa that links to it.</p>
 
     <h2 id="device">What stays on your device</h2>
     <ul>
@@ -62,17 +63,17 @@
 
     <h2 id="sign-in">Signing in to the extension</h2>
     <p>Each extension asks you to sign in to the extension itself, with an email and password (with email verification) or with Google. Sign-in is provided by <strong>Google Firebase Authentication</strong>, which processes your email address, a Firebase user ID and sign-in tokens, and, if you use Google, the name and profile picture Google returns. Firebase stores email passwords only as a secure hash; the developer never sees your password. A local sign-in session is kept in browser storage so you don't have to sign in every time.</p>
-    <p><strong>Disposable-email check.</strong> When you create an account with an email address, Magnific, Higgsfield and Flow download a public list of disposable email domains from GitHub and compare your address against it on your device. Your email address is not sent to GitHub.</p>
+    <p><strong>Disposable-email check.</strong> When you create an account with an email address, Magnific, Higgsfield, Flow and Grok download a public list of disposable email domains from GitHub and compare your address against it on your device. Your email address is not sent to GitHub.</p>
     <p><strong>Google user data.</strong> Information received from Google sign-in is used only to operate the extension's sign-in. Use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
     <p>The extensions never ask for, store or transmit your password or login tokens for the AI website itself.</p>
 
     <h2 id="network">What connects to the internet</h2>
     <ul>
-      <li><strong>The AI website you use.</strong> The prompts you run and the reference images you select are sent to that website, exactly as if you typed or uploaded them yourself, and are handled under its own terms and privacy policy. Generated files download through your browser, straight from that website's servers into your Downloads folder.</li>
+      <li><strong>The AI website you use.</strong> The prompts you run and the reference images you select are sent to that website, exactly as if you typed or uploaded them yourself, and are handled under its own terms and privacy policy. Generated files are saved through your browser, straight from that website's servers to your computer. (Grok Automation 1.0.1 and later leaves saving to you, on grok.com.)</li>
       <li><strong>Google Firebase Authentication and Google sign-in</strong>, for signing in.</li>
-      <li><strong>The extension's own help site</strong> on Cloudflare Pages (for example higgsfield-automation.pages.dev), for its guide. Higgsfield, Flow and Vibes also download a small <strong>selector file</strong> from it, so they keep working when the website changes its layout. The file contains data only, never code, and the request does not include your prompts, files, email address or account.</li>
+      <li><strong>The extension's own help site</strong> on Cloudflare Pages (for example higgsfield-automation.pages.dev), for its guide. Higgsfield, Flow, Grok and Vibes also download a small <strong>selector file</strong> from it, so they keep working when the website changes its layout. The file contains data only, never code, and the request does not include your prompts, files, email address or account.</li>
       <li><strong>GitHub</strong> (raw.githubusercontent.com), for the public list of disposable email domains described above.</li>
-      <li><strong>Uninstall feedback.</strong> When you remove Magnific, Higgsfield or Flow, your browser opens an optional feedback form hosted by <strong>Tally</strong> (tally.so). The form receives only the extension version and browser name. Anything you choose to type in it is sent to Tally.</li>
+      <li><strong>Uninstall feedback.</strong> When you remove Magnific, Higgsfield, Flow or Grok, your browser opens an optional feedback form hosted by <strong>Tally</strong> (tally.so). The form receives only the extension version and browser name. Anything you choose to type in it is sent to Tally.</li>
     </ul>
 
     <h2 id="not-collected">What we don't collect</h2>
@@ -117,7 +118,7 @@
   </main>
   <footer>
     <nav aria-label="Footer"><a href="/">All extensions</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav>
-    <p>Independent extensions. Not affiliated with Magnific, Freepik, Higgsfield, Google, Meta or Vibes.ai.</p>
+    <p>Independent extensions. Not affiliated with Magnific, Freepik, Higgsfield, Google, xAI, Meta or Vibes.ai.</p>
     <p>© 2026 Deepak Thapa · Kathmandu, Nepal</p>
   </footer>
 </div>
